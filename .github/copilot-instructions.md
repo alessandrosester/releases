@@ -1,0 +1,12 @@
+# Istruzioni GitHub Copilot
+
+Prima di qualsiasi intervento, consulta i quattro registri autorevoli alla radice del repository:
+
+- [AGENTS.md](../AGENTS.md): regole operative, architettura, compatibilità, build, test e deploy. Leggi anche eventuali AGENTS.md più specifici nel percorso interessato.
+- [GOALS.md](../GOALS.md): obiettivi, priorità e criteri di completamento.
+- [TASKS.md](../TASKS.md): attività, stato e dipendenze.
+- [CHANGELOG.md](../CHANGELOG.md): versioni, modifiche ed evidenze.
+
+Applica le istruzioni dei registri al lavoro richiesto e aggiorna quelli pertinenti senza duplicarne i contenuti. Rispetta le autorizzazioni e i vincoli di pubblicazione del progetto: un obiettivo o un test riuscito non autorizza da solo un deploy. Non aggirare protezioni dei branch o verifiche richieste. Raggruppa modifiche compatibili; per soli aggiornamenti documentali mantieni invariata la versione ed evita build e deploy non necessari.
+
+Se una skill o uno strumento specifico di Codex non è disponibile in Copilot, procedi usando i registri esistenti, senza ricreare la skill. Segnala separatamente risultati verificati, blocchi e collaudi ancora necessari.
