@@ -22,3 +22,5 @@ Public release titles and release descriptions must be in English. Use the canon
 ## Repository language (LANG-G)
 
 Maintain English repository content and progressively migrate existing documentation under the Repository Language Policy in AGENTS.md. Acceptance: new or revised repository content is in English unless a documented exception applies; behavior, localization, identifiers, licenses and third-party material remain intact.
+
+- WP Dark Mode: qualified public GPL ZIP, per-plugin manifest and in-admin update test.

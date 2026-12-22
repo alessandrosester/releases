@@ -23,3 +23,5 @@ Public release titles and release descriptions must be in English. Use the canon
 - Owner approved GPL-2.0-or-later for original WordPress plugin code and explicit public ZIP distribution of WP GDPR Cookie Consent 1.0.24 only. Private source candidate 51117220232 passed PHP 8.0/8.3/8.4 and Node tests; approved ZIP contains 10 exact source-commit files, full GPL text, notices, no private config; SHA-256 5b100cc8e698c441989126f88b8f71224615e5132cc99a5794352882928c17d2, 58849 bytes. Publish exact ZIP with English title and verify public asset before activating manifest. General GPL grant is not approval to publish other packages. Real WordPress update installation will require a subsequent version and staging test; WordPress.org listing requires separate review.
 
 - Follow the [Repository Language Policy](../AGENTS.md#repository-language-policy) for all repository work; use English and preserve the documented exceptions. Conversations and reports addressed to Alessandro Sester remain in Italian.
+
+- WP Dark Mode follows the canonical release and per-product manifest rules; the one-time 1.3.15 publisher is not standing approval.

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "type": "wordpress-plugin",
+  "slug": "wp-dark-mode",
+  "plugin": "wp-dark-mode/wp-dark-mode.php",
+  "channel": "stable",
+  "enabled": false,
+  "release": null
+}

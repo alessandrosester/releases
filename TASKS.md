@@ -44,3 +44,5 @@ This record does not authorize new publications. Add only explicitly approved ac
 | LANG-MIGRATION | Normal | Ongoing | Progressively translate existing documentation when touched; depends on preservation of technical meaning, localization, licenses and third-party content. |
 
 - LANG-COPILOT-20261222: Repository-level Copilot instructions translated into English; remaining legacy documentation migration stays open. Documentation only.
+
+- WP Dark Mode 1.3.15: candidate qualification and FTP passed; public publication workflow and real upgrade verification pending.
