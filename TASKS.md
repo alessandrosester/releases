@@ -22,3 +22,5 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 - TITLE-EN complete: title-only workflow 51107958523 succeeded; 1.1.01–1.1.03 renamed and the empty 1.1.00 draft preserved. Tag/asset/draft checks passed. Verify English title on each catalog update.
 
 - MIG-01 / TITLE-EN: public verification run 51108488620 passed both anonymous manifest and APK size/SHA-256 checks and English title. The 1.1.04 candidate failed standing scope due to npm version drift; corrective source run 51107958502 is pending. Keep 1.1.03 active and both manifest paths intact until qualified publication.
+
+- MIG-01: 1.1.04 publication and both manifest/APK endpoint integrity checks completed in source run 51107958502; matching versionCode/minimumVersionCode 10104 and SHA-256 verified. Keep legacy path; physical Pixel upgrade remains pending. LIC-AUDIT completed for this release only.
