@@ -8,9 +8,10 @@
     },
     {
       "slug": "wp-gdpr-cookie-consent",
-      "appId": "gdpr-cookie-consent/gdpr-cookie-consent.php",
-      "manifest": "wp-gdpr-cookie-consent/updates.json",
-      "type": "wordpress-plugin"
+      "appId": "wp-cookie-consent/wp-cookie-consent.php",
+      "manifest": "wp-gdpr-cookie-consent/updates-wp-cookie-consent.json",
+      "type": "wordpress-plugin",
+      "legacyManifest": "wp-gdpr-cookie-consent/updates.json"
     },
     {
       "slug": "wp-dark-mode",

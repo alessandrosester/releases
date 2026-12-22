@@ -2,24 +2,24 @@
 
 Official software downloads and updates by **Alessandro Sester**.
 
-## WP Dark Mode — WordPress
-
-Representative template scanning, configurable dark CSS and native update discovery. GPL-2.0-or-later.
-
-- **[Download the latest ZIP](wp-dark-mode/README.md)**
-- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.17)
-- [License](wp-dark-mode/LICENSE.md)
-
----
-
 ## WP GDPR Cookie Consent — WordPress
 
 Cookie consent preferences, Google Consent Mode v2, Meta Pixel and cookie inventory. GPL-2.0-or-later.
 
 - **[Download the latest ZIP](wp-gdpr-cookie-consent/README.md)**
 - [Configuration guide](wp-gdpr-cookie-consent/CONFIGURATION.md)
-- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-gdpr-cookie-consent-v1.0.24)
+- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-gdpr-cookie-consent-v1.0.27)
 - [License](wp-gdpr-cookie-consent/LICENSE.md)
+
+---
+
+## WP Dark Mode — WordPress
+
+Representative template scanning, configurable dark CSS and native update discovery. GPL-2.0-or-later.
+
+- **[Download the latest ZIP](wp-dark-mode/README.md)**
+- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.18)
+- [License](wp-dark-mode/LICENSE.md)
 
 ---
 

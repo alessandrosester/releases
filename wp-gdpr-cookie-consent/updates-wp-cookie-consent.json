@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "type": "wordpress-plugin",
+  "slug": "wp-gdpr-cookie-consent",
+  "plugin": "wp-cookie-consent/wp-cookie-consent.php",
+  "channel": "stable",
+  "enabled": true,
+  "release": {
+    "version": "1.0.27",
+    "downloadUrl": "https://github.com/alessandrosester/releases/releases/download/wp-gdpr-cookie-consent-v1.0.27/wp-gdpr-cookie-consent-1.0.27.zip",
+    "sha256": "a8e431c6762ff8cedbce92d663f93536c2638f2b3a0c90155c2b07686761a3d4",
+    "sizeBytes": 59171,
+    "requiresPhp": "8.0",
+    "requiresWp": "6.4"
+  }
+}
