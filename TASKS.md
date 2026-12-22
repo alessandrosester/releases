@@ -26,3 +26,5 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 - MIG-01: 1.1.04 publication and both manifest/APK endpoint integrity checks completed in source run 51107958502; matching versionCode/minimumVersionCode 10104 and SHA-256 verified. Owner subsequently confirmed Pixel upgrade and sole usage; legacy manifest and duplicate license may be retired. LIC-AUDIT completed for this release only.
 
 - MIG-02 (P0): Retire duplicated compatibility files and use canonical-only publication; maintain anonymous historical APK redirects. Local schema and release metadata checks passed; public CI verification of cleanup required; no software version change.
+
+- Cleanup verification complete: public GitHub Actions run 51112740080 passed canonical manifest, release title/asset metadata, full anonymous SHA-256/size checks on canonical and redirected APK URLs; legacy directory absent. Existing 1.1.04 release assets and canonical manifest unchanged. Owner-reported device upgrade; no new APK build or version increment. Private publisher simulated locally, no live 1.1.05 publication.
