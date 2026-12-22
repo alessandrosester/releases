@@ -24,6 +24,16 @@ Cookie consent preferences, Google Consent Mode v2, Meta Pixel and cookie invent
 
 ---
 
+## WP Dark Mode — WordPress
+
+Theme-aware dark mode with configurable CSS and native update discovery. GPL-2.0-or-later.
+
+- **[Download the latest ZIP](wp-dark-mode/README.md)**
+- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.15)
+- [License](wp-dark-mode/LICENSE.md)
+
+---
+
 ## About this catalog
 
 Only approved public packages are distributed here. Development repositories remain separate. Each product has its own update manifest and release tags; the repository-wide latest release is not a product-specific update channel.

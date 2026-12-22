@@ -11,6 +11,12 @@
       "appId": "gdpr-cookie-consent/gdpr-cookie-consent.php",
       "manifest": "wp-gdpr-cookie-consent/updates.json",
       "type": "wordpress-plugin"
+    },
+    {
+      "slug": "wp-dark-mode",
+      "appId": "wp-dark-mode/wp-dark-mode.php",
+      "manifest": "wp-dark-mode/updates.json",
+      "type": "wordpress-plugin"
     }
   ]
 }
