@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths:
       - 'contact-sync/updates.json'
-      - 'apps/contact-sync/updates.json'
       - '.github/workflows/verify-contact-sync.yml'
   workflow_dispatch:
 permissions:
@@ -14,26 +13,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify both public manifests and APK downloads
+      - name: Verify canonical manifest, APK and historical download redirect
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for pair in 'releases/contact-sync' 'app-releases/apps/contact-sync'; do
-            repo="${pair%%/*}"
-            path="${pair#*/}"
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/alessandrosester/$repo/main/$path/updates.json?ref=$GITHUB_SHA" -o "$repo.json"
-            diff -u <(jq -S . "$path/updates.json") <(jq -S . "$repo.json")
-          done
-          diff -u <(jq -S 'del(.release.downloadUrl)' releases.json) <(jq -S 'del(.release.downloadUrl)' app-releases.json)
+          test ! -e apps/contact-sync
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/alessandrosester/releases/main/contact-sync/updates.json?ref=$GITHUB_SHA" -o releases.json
+          diff -u <(jq -S . contact-sync/updates.json) <(jq -S . releases.json)
+          jq -e '.schemaVersion==1 and .appId=="it.alessandrosester.contactphotosync" and .slug=="contact-sync" and .channel=="stable" and .enabled==true and (.release.versionCode==.release.minimumVersionCode)' releases.json >/dev/null
           version="$(jq -er .release.version releases.json)"
           gh api "repos/alessandrosester/releases/releases/tags/contact-sync-v$version" > release.json
           jq -e --arg title "Contact Sync $version" '.name==$title and .draft==false and .prerelease==false' release.json >/dev/null
+          jq -e --arg asset "$(jq -er .release.assetName releases.json)" --arg digest "sha256:$(jq -er .release.sha256 releases.json)" --argjson size "$(jq -er .release.sizeBytes releases.json)" '.assets[]|select(.name==$asset and .digest==$digest and .size==$size)' release.json >/dev/null
           for repo in releases app-releases; do
-            url="$(jq -er .release.downloadUrl "$repo.json")"
-            [[ "$url" == "https://github.com/alessandrosester/$repo/releases/download/"* ]]
+            asset="$(jq -er .release.assetName releases.json)"
+            [[ "$asset" == "ContactPhotoSync-$version.apk" ]]
+            url="https://github.com/alessandrosester/$repo/releases/download/contact-sync-v$version/$asset"
+            [[ "$(jq -er .release.downloadUrl releases.json)" == "https://github.com/alessandrosester/releases/releases/download/contact-sync-v$version/$asset" ]]
             curl -fsSL --retry 3 --max-time 600 "$url" -o check.apk
-            [[ "$(stat -c %s check.apk)" == "$(jq -er .release.sizeBytes "$repo.json")" ]]
-            printf '%s  check.apk\n' "$(jq -er .release.sha256 "$repo.json")" | sha256sum -c -
+            [[ "$(stat -c %s check.apk)" == "$(jq -er .release.sizeBytes releases.json)" ]]
+            printf '%s  check.apk\n' "$(jq -er .release.sha256 releases.json)" | sha256sum -c -
           done

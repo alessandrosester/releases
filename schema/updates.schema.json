@@ -66,7 +66,7 @@
             },
             "downloadUrl": {
               "type": "string",
-              "pattern": "^https://github\\.com/alessandrosester/(?:releases|app-releases)/releases/download/"
+              "pattern": "^https://github\\.com/alessandrosester/releases/releases/download/"
             },
             "sha256": {
               "type": "string",

@@ -10,7 +10,7 @@ Le regole operative sono in AGENTS.md. Questi obiettivi permanenti non autorizza
 ## LIC-G — Licenze e tutela del software
 Priorità P1. Gestione delle licenze per titolarità e compatibilità, con criteri di verifica e distribuzione in AGENTS.md; non costituisce autorizzazione a pubblicare.
 
-- G-03 (P0): Catalog projects at root, English public README and per-project documentation; preserve all legacy update/download URLs, verified before completing rename. No unapproved products or source publication.
+- G-03 (P0): Catalog projects at root, English public README and per-project documentation; use the canonical manifest, preserve historical APK download redirects, and retain compatibility paths only while installed clients need them. No unapproved products or source publication.
 
 
 Public release titles and release descriptions must be in English. Use the canonical product display name followed by its version (for example, `Contact Sync 1.1.04`). Keep existing tag names, asset filenames, manifests, versions and license obligations unchanged when correcting display titles.

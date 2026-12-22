@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — Retire Contact Sync compatibility manifest
+
+- Owner confirmed Pixel 1.1.04 upgrade and sole installation. Remove duplicate manifest/license, tighten canonical schema and verify canonical manifest plus historical APK redirect. Existing released APK, canonical manifest, signing identity, licenses and versions unchanged.
+
 ## 2026-12-22 — Contact Sync 1.1.04 publication verified
 
 - Stable source pipeline 51107958502 passed build, tests, signing, standing-scope and notice checks; published `Contact Sync 1.1.04`. Both canonical and legacy manifest entries have versionCode/minimumVersionCode 10104, size 206614116 and SHA-256 `762c24e524779df92951e51acf03e1e7a2ec811dad7520cc819a0acda669dec5`. Both anonymous APK downloads passed full checksum. No new version for documentation updates. Real Pixel upgrade awaits device verification; keep legacy manifesto.
