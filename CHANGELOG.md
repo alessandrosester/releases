@@ -37,3 +37,5 @@
 ## 2026-12-18 — Skill Codex (documentazione, versione invariata)
 
 - Aggiunta `.agents/skills/completa-progetto/SKILL.md`, disponibile in checkout locali e Cloud; documentato il richiamo e il rispetto di scope, gate e verifiche. Nessuna modifica runtime, release o pubblicazione software.
+
+- WP GDPR Cookie Consent: preparatory project page and disabled WordPress update manifest at wp-gdpr-cookie-consent/updates.json. Independent WordPress schema and immutable ZIP tag wp-gdpr-cookie-consent-vX.Y.ZZ; stable technical folder gdpr-cookie-consent. Do not list as released in public catalog/index or enable updates until exact candidate ZIP, applicable GPL/source obligations, owner authorization and anonymous download/checksum/size verification are complete. No private source repository or site files copied here. English title WP GDPR Cookie Consent X.Y.ZZ.
