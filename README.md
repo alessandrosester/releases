@@ -7,7 +7,7 @@ Official software downloads and updates by **Alessandro Sester**.
 Representative template scanning, configurable dark CSS and native update discovery. GPL-2.0-or-later.
 
 - **[Download the latest ZIP](wp-dark-mode/README.md)**
-- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.16)
+- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.17)
 - [License](wp-dark-mode/LICENSE.md)
 
 ---
