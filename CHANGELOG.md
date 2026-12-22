@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — Contact Sync 1.1.04 publication verified
+
+- Stable source pipeline 51107958502 passed build, tests, signing, standing-scope and notice checks; published `Contact Sync 1.1.04`. Both canonical and legacy manifest entries have versionCode/minimumVersionCode 10104, size 206614116 and SHA-256 `762c24e524779df92951e51acf03e1e7a2ec811dad7520cc819a0acda669dec5`. Both anonymous APK downloads passed full checksum. No new version for documentation updates. Real Pixel upgrade awaits device verification; keep legacy manifesto.
+
 ## 2026-12-22 — English release naming
 
 - Specify English release display titles and descriptions. Existing names normalized to Contact Sync 1.1.01–1.1.03; title-only CI verified existing tags, assets and draft states. Add release title validation to public verification workflow; run 51108488620 passed English title and anonymous old/new manifest and APK checks on 1.1.03. No software version, asset or manifest change.
