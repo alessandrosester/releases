@@ -12,3 +12,5 @@ Applica le istruzioni dei registri al lavoro richiesto e aggiorna quelli pertine
 Se una skill o uno strumento specifico di Codex non è disponibile in Copilot, procedi usando i registri esistenti, senza ricreare la skill. Segnala separatamente risultati verificati, blocchi e collaudi ancora necessari.
 
 Per licenze e pubblicazione seguire la sezione Licenze di AGENTS.md e lo scope dei documenti collegati; non modificare licenze di terze parti né inferire autorizzazioni.
+
+- Follow the root-project layout and migration rules in AGENTS.md and RELEASING.md. Do not remove legacy Contact Sync manifest paths or change exact legacy asset URLs. Verify both channels before activating releases.

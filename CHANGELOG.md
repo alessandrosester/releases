@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — Catalog layout migration
+
+- Root project directory and English catalog/individual documentation; preserve the old manifest and license. No changes to existing APK assets, version or minimum-version policy. Rename and end-to-end migration verification pending.
+
 ## 2026-12-22 — Semplificazione testi licenza (documentazione)
 
 - Licenza corrente riportata in forma sintetica, senza date o versioni nella dichiarazione; testo integrale e diritti di terzi invariati. Nessun aggiornamento software o manifest.

@@ -4,7 +4,7 @@
     {
       "slug": "contact-sync",
       "appId": "it.alessandrosester.contactphotosync",
-      "manifest": "apps/contact-sync/updates.json"
+      "manifest": "contact-sync/updates.json"
     }
   ]
 }

@@ -1,19 +1,22 @@
-# App Releases
+# Software Releases
 
-Official distribution catalog for software by Alessandro Sester. This repository contains only approved distribution artifacts and public update metadata. Development repositories remain independently public or private; registration is not authorization to distribute source code or binaries.
+Official software downloads and updates by **Alessandro Sester**.
 
-## Catalog
+## Contact Sync — Android
 
-- [updates.json](updates.json): index of registered applications.
-- [Contact Sync](apps/contact-sync/updates.json): active, stable channel 1.1.03.
+Synchronize WhatsApp contact photos with your Android address book, with local matching, review and backup controls.
 
-Every application uses its own `apps/<slug>/updates.json` (schema version 1), independent version and prefixed release tags. No global latest release lookup. No credentials, source archives from private repositories, real-user data, models without redistribution rights, diagnostic artifacts or unpublished build logs. Counts are GitHub asset downloads, not active installations.
+- **[Download the latest APK](contact-sync/README.md#download)**
+- [Project documentation](contact-sync/README.md)
+- [Release history](contact-sync/README.md#release-history)
+- [License](contact-sync/LICENSE.md)
 
-See [release procedure](RELEASING.md) and [schema](schema/updates.schema.json).
+---
 
-Original description: # app-releases
-Official software releases and updates
+## About this catalog
 
-## Licensing / Licenze
+Only approved public packages are distributed here. Development repositories remain separate. Each product has its own update manifest and release tags; the repository-wide latest release is not a product-specific update channel.
 
-**PolyForm Strict License 1.0.0** per il materiale originale del catalogo / for original catalog material. Uso personale e scolastico gratuito / free personal and educational use. Le applicazioni hanno licenze proprie / products retain their own licenses. [Catalogo](LICENSE.md) · [Contatti ← WhatsApp](apps/contact-sync/LICENSE.md) · [Terze parti](THIRD-PARTY-NOTICES.md).
+The original catalog material is licensed under the [PolyForm Strict License 1.0.0](LICENSE.md). Products retain their own licenses and [third-party notices](THIRD-PARTY-NOTICES.md).
+
+[Release procedure](RELEASING.md) · [Update index](updates.json)
