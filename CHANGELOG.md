@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — English Copilot instructions (documentation only)
+
+- Translate existing repository-level Copilot instructions into English, preserving technical rules and publication gates. No software changes.
+
 ## 2026-12-22 — Repository language policy (documentation only)
 
 - Establish the English-language repository policy and align project instructions and records. No software version, build, deployment or release change.

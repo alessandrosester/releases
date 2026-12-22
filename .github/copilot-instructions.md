@@ -1,17 +1,17 @@
-# Istruzioni GitHub Copilot
+# GitHub Copilot Instructions
 
-Prima di qualsiasi intervento, consulta i quattro registri autorevoli alla radice del repository:
+Before making changes, consult the four authoritative records at the repository root:
 
-- [AGENTS.md](../AGENTS.md): regole operative, architettura, compatibilità, build, test e deploy. Leggi anche eventuali AGENTS.md più specifici nel percorso interessato.
-- [GOALS.md](../GOALS.md): obiettivi, priorità e criteri di completamento.
-- [TASKS.md](../TASKS.md): attività, stato e dipendenze.
-- [CHANGELOG.md](../CHANGELOG.md): versioni, modifiche ed evidenze.
+- [AGENTS.md](../AGENTS.md): operational rules, architecture, compatibility, builds, tests and deployment. Also read any more specific AGENTS.md files along the affected path.
+- [GOALS.md](../GOALS.md): objectives, priorities and completion criteria.
+- [TASKS.md](../TASKS.md): activities, status and dependencies.
+- [CHANGELOG.md](../CHANGELOG.md): versions, changes and evidence.
 
-Applica le istruzioni dei registri al lavoro richiesto e aggiorna quelli pertinenti senza duplicarne i contenuti. Rispetta le autorizzazioni e i vincoli di pubblicazione del progetto: un obiettivo o un test riuscito non autorizza da solo un deploy. Non aggirare protezioni dei branch o verifiche richieste. Raggruppa modifiche compatibili; per soli aggiornamenti documentali mantieni invariata la versione ed evita build e deploy non necessari.
+Apply the records to the requested work and update those relevant without duplicating their contents. Respect project authorizations and publication constraints: an objective or successful test alone does not authorize deployment. Do not bypass branch protections or required checks. Group compatible changes; keep the version unchanged for documentation-only updates and avoid unnecessary builds and deployments.
 
-Se una skill o uno strumento specifico di Codex non è disponibile in Copilot, procedi usando i registri esistenti, senza ricreare la skill. Segnala separatamente risultati verificati, blocchi e collaudi ancora necessari.
+If a Codex-specific skill or tool is unavailable in Copilot, use the existing records without recreating the skill. Report verified results, blockers and outstanding tests separately.
 
-Per licenze e pubblicazione seguire la sezione Licenze di [AGENTS.md](../AGENTS.md) e [LICENSE.md](../LICENSE.md): GPL-2.0-or-later per plugin WordPress; PolyForm Strict License 1.0.0 per altri software ove compatibile. Preservare le licenze di terze parti, non imporre restrizioni PolyForm al codice GPL e non inferire autorizzazioni alla pubblicazione.
+For licenses and publication, follow the licensing section of [AGENTS.md](../AGENTS.md) and [LICENSE.md](../LICENSE.md): GPL-2.0-or-later for WordPress plugins; PolyForm Strict License 1.0.0 for other software where compatible. Preserve third-party licenses, do not impose PolyForm restrictions on GPL code and do not infer publication authorization.
 
 - Follow the root-project layout and migration rules in AGENTS.md and RELEASING.md. Use the canonical Contact Sync manifest only; preserve historical APK redirects and verify canonical manifest and both APK URL variants before activating releases.
 

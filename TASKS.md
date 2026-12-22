@@ -42,3 +42,5 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 |---|---|---|---|
 | LANG-20261222 | High | Implemented (documentation) | Establish the Repository Language Policy and link it from repository-level Copilot instructions. No software changes or publication. |
 | LANG-MIGRATION | Normal | Ongoing | Progressively translate existing documentation when touched; depends on preservation of technical meaning, localization, licenses and third-party content. |
+
+- LANG-COPILOT-20261222: Repository-level Copilot instructions translated into English; remaining legacy documentation migration stays open. Documentation only.
