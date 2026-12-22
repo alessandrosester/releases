@@ -88,3 +88,5 @@ CC-038 verification: source run 51191271331 passed PHP 8.3/8.4, JS and FTP verif
 Public catalog blocks sorted by actual latest publication timestamps (Cookie Consent, Dark Mode, Contact Sync). Both original icons are GPL-2.0-or-later, 128 and 256 px and verified anonymously. No unrelated release changed.
 
 - DM-015: WP Dark Mode 1.3.19 corrects the actual WordPress sanitizer interaction discovered during live one-click scan verification. Source CI and FTP run 51192621339 passed; public native upgrade and persisted scan verification required.
+
+- DM-015 verified: source CI/FTP 51192621339 and public publication/native WordPress 1.3.18 -> 1.3.19 upgrade 51192904618 succeeded; actual WordPress AJAX persisted scan verified by independent option read and manual CSS retained. A Cold Winter upgraded natively with original 256x256 icon loaded in update screen; live scan completed 13/13, 73 rules, 413 checks, 94 low contrast and 45 unknown backgrounds, success acknowledged by verified-save endpoint. Final browser reload comparison interrupted; no claim of universal contrast. Continue improving residuals without overriding deliberate styling.
