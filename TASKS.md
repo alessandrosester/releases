@@ -46,3 +46,5 @@ This record does not authorize new publications. Add only explicitly approved ac
 - LANG-COPILOT-20261222: Repository-level Copilot instructions translated into English; remaining legacy documentation migration stays open. Documentation only.
 
 - WP Dark Mode 1.3.15: candidate qualification and FTP passed; public publication workflow and real upgrade verification pending.
+
+- DM-011: WP Dark Mode 1.3.15 completed PHP 7.4/8.3/8.4 and JS regression checks plus FTP verification (51183068454). Public GPL ZIP and anonymous checksum/size verification succeeded (51183331189); canonical manifest enabled. A Cold Winter 1.3.13 requires one manual installation of 1.3.15 before future native updates; actual WordPress upgrade to a subsequent release remains untested.
