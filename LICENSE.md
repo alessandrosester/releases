@@ -1,10 +1,30 @@
 # Licenza / License
 
-Copyright © 2026 Alessandro Sester. All rights reserved.
+Copyright © 2026 Alessandro Sester. All rights reserved, subject to the applicable licenses.
 
-**IT — PolyForm Strict License 1.0.0.** Si applica al materiale originale del catalogo, non automaticamente alle applicazioni distribuite. Uso gratuito personale, scolastico, didattico, formativo e di ricerca non commerciale, oltre agli usi istituzionali previsti dal testo ufficiale. Sfruttamento commerciale, modifica e redistribuzione richiedono separata autorizzazione o diritti applicabili per legge. Non è software open source. Restano validi i diritti precedenti e quelli di terzi.
+## Politica di licenza / Licensing policy
 
-**EN — PolyForm Strict License 1.0.0.** Free personal, educational, training and noncommercial research use of eligible original work, including permitted institutional uses. Commercial exploitation, modification and redistribution require separate permission or applicable legal rights. Not open-source software. Previous valid grants and third-party rights remain unaffected.
+**IT**
+- Plugin WordPress: il codice originale di esclusiva titolarità di Alessandro Sester è distribuito con GNU General Public License versione 2 o successiva (GPL-2.0-or-later). Si applicano i diritti e gli obblighi della GPL, senza restrizioni aggiuntive PolyForm.
+- Altri software: applicazioni Android e desktop, applicazioni web autonome e altri prodotti non WordPress adottano PolyForm Strict License 1.0.0, ove compatibile e salvo diversa licenza specifica del prodotto.
+- Materiale originale del catalogo: PolyForm Strict License 1.0.0, il cui testo integrale è riportato sotto. Il materiale del catalogo non determina automaticamente la licenza dei pacchetti distribuiti.
+- Componenti di terze parti: licenze, attribuzioni, diritti e concessioni precedenti restano invariati. Consultare la licenza applicabile al singolo prodotto e gli avvisi allegati.
+
+**EN**
+- WordPress plugins: solely owned original code is licensed under the GNU General Public License, version 2 or later (GPL-2.0-or-later). GPL rights and obligations apply without additional PolyForm restrictions.
+- Other software: Android and desktop apps, standalone web applications and other non-WordPress products use PolyForm Strict License 1.0.0 where compatible, unless a product specifies a different license.
+- Original catalog material: PolyForm Strict License 1.0.0, reproduced in full below. The catalog license does not automatically govern distributed packages.
+- Third-party components: original licenses, attribution, rights and prior grants remain unaffected. Consult each product's applicable license and accompanying notices.
+
+### Product licenses / Licenze dei prodotti
+
+- [Contact Sync — PolyForm Strict License 1.0.0](contact-sync/LICENSE.md)
+- [WP GDPR Cookie Consent — GPL-2.0-or-later](wp-gdpr-cookie-consent/LICENSE.md)
+- [Third-party notices / Avvisi terze parti](THIRD-PARTY-NOTICES.md)
+
+**IT — Sintesi PolyForm:** uso gratuito personale, scolastico, didattico, formativo e di ricerca non commerciale, oltre agli usi istituzionali previsti dal testo ufficiale. Sfruttamento commerciale, modifica e redistribuzione richiedono separata autorizzazione o diritti applicabili per legge. Non è software open source. Questa sintesi riguarda solo il materiale soggetto a PolyForm.
+
+**EN — PolyForm summary:** Free personal, educational, training and noncommercial research use of eligible original work, including permitted institutional uses. Commercial exploitation, modification and redistribution require separate permission or applicable legal rights. Not open-source software. This summary applies only to PolyForm-licensed material.
 
 ---
 

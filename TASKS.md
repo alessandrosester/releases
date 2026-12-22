@@ -11,6 +11,7 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 | ID | Priorità | Stato | Attività / dipendenze |
 |---|---|---|---|
 | LIC-DOC | P1 | COMPLETATA (documenti) | Policy catalogo PolyForm Strict per materiale originale e scheda specifica Contact Sync; nessuna modifica a APK, tag, asset o manifest. |
+| LIC-POLICY | P1 | COMPLETATA (documenti) | Distinzione GPL/PolyForm nel catalogo, LICENSE.md, AGENTS.md e istruzioni Copilot; licenze dei prodotti, avvisi terze parti, link, artefatti, tag, manifest e versioni invariati. | — |
 | LIC-AUDIT | P1 | DA FARE | Verificare licenza e avvisi per ogni nuova release, includendo il testo nel pacchetto e negli allegati. Dipende dai pacchetti effettivi e dalla verifica delle licenze; nessuna approvazione implicita. |
 
 | MIG-01 | P0 | Complete (owner confirmed Pixel upgrade) | Root Contact Sync catalog and compatibility manifest, rename and anonymous endpoint verification; update publisher and app with new/legacy URL support. Legacy path retired after owner confirmation. |

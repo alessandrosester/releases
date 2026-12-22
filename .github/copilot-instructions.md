@@ -11,7 +11,7 @@ Applica le istruzioni dei registri al lavoro richiesto e aggiorna quelli pertine
 
 Se una skill o uno strumento specifico di Codex non è disponibile in Copilot, procedi usando i registri esistenti, senza ricreare la skill. Segnala separatamente risultati verificati, blocchi e collaudi ancora necessari.
 
-Per licenze e pubblicazione seguire la sezione Licenze di AGENTS.md e lo scope dei documenti collegati; non modificare licenze di terze parti né inferire autorizzazioni.
+Per licenze e pubblicazione seguire la sezione Licenze di [AGENTS.md](../AGENTS.md) e [LICENSE.md](../LICENSE.md): GPL-2.0-or-later per plugin WordPress; PolyForm Strict License 1.0.0 per altri software ove compatibile. Preservare le licenze di terze parti, non imporre restrizioni PolyForm al codice GPL e non inferire autorizzazioni alla pubblicazione.
 
 - Follow the root-project layout and migration rules in AGENTS.md and RELEASING.md. Use the canonical Contact Sync manifest only; preserve historical APK redirects and verify canonical manifest and both APK URL variants before activating releases.
 

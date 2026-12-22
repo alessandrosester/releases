@@ -8,7 +8,7 @@
 Le regole operative sono in AGENTS.md. Questi obiettivi permanenti non autorizzano nuove pubblicazioni.
 
 ## LIC-G — Licenze e tutela del software
-Priorità P1. Gestione delle licenze per titolarità e compatibilità, con criteri di verifica e distribuzione in AGENTS.md; non costituisce autorizzazione a pubblicare.
+Priorità P1. Rendere esplicita la distinzione GPL-2.0-or-later per plugin WordPress e PolyForm Strict License 1.0.0 per altri software ove compatibile; README e LICENSE.md coerenti con le licenze specifiche dei prodotti, preservando diritti di terzi. Criteri operativi in AGENTS.md; non costituisce autorizzazione a pubblicare.
 
 - G-03 (P0): Catalog projects at root, English public README and per-project documentation; use the canonical manifest, preserve historical APK download redirects, and retain compatibility paths only while installed clients need them. No unapproved products or source publication.
 

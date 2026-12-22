@@ -28,6 +28,12 @@ Cookie consent preferences, Google Consent Mode v2, Meta Pixel and cookie invent
 
 Only approved public packages are distributed here. Development repositories remain separate. Each product has its own update manifest and release tags; the repository-wide latest release is not a product-specific update channel.
 
-The original catalog material is licensed under the [PolyForm Strict License 1.0.0](LICENSE.md). Products retain their own licenses and [third-party notices](THIRD-PARTY-NOTICES.md).
+### Licensing
+
+- **WordPress plugins:** [GNU General Public License, version 2 or later (GPL-2.0-or-later)](wp-gdpr-cookie-consent/LICENSE.md).
+- **Other software:** Android and desktop apps, standalone web applications and other non-WordPress projects use the [PolyForm Strict License 1.0.0](LICENSE.md) where compatible with applicable licenses, unless a product specifies otherwise.
+- **Third-party components:** retain their original licenses, copyright and [third-party notices](THIRD-PARTY-NOTICES.md).
+
+The original catalog material is licensed under the PolyForm Strict License 1.0.0. Each product's own license and applicable notices govern its distribution; no PolyForm restrictions apply to GPL-covered code.
 
 [Release procedure](RELEASING.md) · [Update index](updates.json)
