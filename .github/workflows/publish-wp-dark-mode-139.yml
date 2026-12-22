@@ -1,0 +1,182 @@
+name: Publish qualified WP Dark Mode 1.3.19
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-wp-dark-mode-139.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wp-dark-mode-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'alessandrosester/releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish reviewed GPL ZIP and verify anonymous bytes before enabling updates
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=alessandrosester/releases
+          tag=wp-dark-mode-v1.3.19
+          zip=wp-dark-mode-1.3.19.zip
+          digest=48ae4c8a7f2c38a634e5baf2bdfd9d861e9330cfe95ef151f21df5d6f4cd6ca9
+          size=41951
+          url="https://github.com/$repo/releases/download/$tag/$zip"
+          [[ "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" == "$GITHUB_SHA" ]]
+          jq -e '.enabled==true and .release.version=="1.3.18" and .slug=="wp-dark-mode"' wp-dark-mode/updates.json >/dev/null
+          # Exact owner-approved public ZIP transferred as an unreferenced Git blob; no private repository history.
+          gh api "repos/$repo/git/blobs/698efe7c1a1d181effbb50235a0c923eab91eac0" --jq .content | base64 --decode > "$RUNNER_TEMP/$zip"
+          for n in 128 256; do
+            f="wp-dark-mode/assets/icon-${n}x${n}.png"
+            curl -fsSL --retry 5 "https://raw.githubusercontent.com/$repo/main/$f" -o "$RUNNER_TEMP/icon.png"
+            cmp "$f" "$RUNNER_TEMP/icon.png"
+          done
+          cd "$RUNNER_TEMP"
+          [[ "$(stat -c %s "$zip")" == "$size" ]]
+          printf '%s  %s\n' "$digest" "$zip" | sha256sum -c -
+          python3 - "$zip" <<'PY'
+          import zipfile,sys
+          names=['wp-dark-mode.php','scanner.php','updates.php','assets/css/mi-dark-mode.css','assets/js/mi-dark-mode.js','assets/js/scanner.js','readme.txt','LICENSE.md','THIRD-PARTY-NOTICES.md']
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==len(names) and set(z.namelist())=={'wp-dark-mode/'+n for n in names}
+              h=z.read('wp-dark-mode/wp-dark-mode.php').decode()
+              assert 'Plugin Name: WP Dark Mode' in h and 'Version: 1.3.19' in h and 'License: GPL-2.0-or-later' in h
+              assert b'GNU GENERAL PUBLIC LICENSE' in z.read('wp-dark-mode/LICENSE.md')
+          PY
+          printf '%s  %s\n' "$digest" "$zip" > SHA256SUMS.txt
+          id="$(gh api --paginate "repos/$repo/releases?per_page=100" --jq ".[]|select(.tag_name==\"$tag\")|.id")"
+          if [[ -z "$id" ]]; then
+            gh api --method POST "repos/$repo/releases" -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" -f name="WP Dark Mode 1.3.19" -f body="Corrects actual scan persistence through the registered WordPress option sanitizer; verifies stored values before reporting success. Preserves user-authored CSS, media, logo and title corrections. No paid AI API." -F draft=true -F prerelease=false -f make_latest=false > created.json
+            id="$(jq -er .id created.json)"
+          fi
+          [[ "$id" =~ ^[0-9]+$ ]]
+          gh api "repos/$repo/releases/$id" > release.json
+          jq -e --arg tag "$tag" '.tag_name==$tag and .name=="WP Dark Mode 1.3.19" and .prerelease==false' release.json >/dev/null
+          for name in "$zip" SHA256SUMS.txt; do
+            d="sha256:$(sha256sum "$name" | cut -d' ' -f1)"
+            n="$(stat -c %s "$name")"
+            if jq -e --arg name "$name" 'any(.assets[];.name==$name)' release.json >/dev/null; then
+              jq -e --arg name "$name" --arg digest "$d" --argjson size "$n" 'any(.assets[];.name==$name and .digest==$digest and .size==$size)' release.json >/dev/null
+            else
+              jq -e '.draft==true' release.json >/dev/null
+              curl --fail --silent --show-error --max-time 120 -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@$name" "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$name" > upload.json
+              jq -e --arg name "$name" --arg digest "$d" --argjson size "$n" '.name==$name and .digest==$digest and .size==$size' upload.json >/dev/null
+            fi
+          done
+          [[ "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" == "$GITHUB_SHA" ]]
+          if jq -e '.draft==true' release.json >/dev/null; then
+            gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=false -f make_latest=false > published.json
+            jq -e '.draft==false' published.json >/dev/null
+          fi
+          curl -fsSL --retry 5 --max-time 120 "$url" -o public.zip
+          [[ "$(stat -c %s public.zip)" == "$size" ]]
+          printf '%s  public.zip\n' "$digest" | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          [[ "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" == "$GITHUB_SHA" ]]
+          gh api --paginate --slurp "repos/$repo/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          python3 - "$url" "$digest" "$size" "$RUNNER_TEMP/releases.json" <<'PY'
+          import json,sys,pathlib,re
+          url,digest,size,release_file=sys.argv[1:]
+          m=pathlib.Path('wp-dark-mode/updates.json')
+          d=json.loads(m.read_text())
+          assert d['enabled'] is True and d['release']['version']=='1.3.18'
+          d['release']={'version':'1.3.19','downloadUrl':url,'sha256':digest,'sizeBytes':int(size),'requiresPhp':'7.4','requiresWp':'5.8'}
+          m.write_text(json.dumps(d,indent=2)+'\n')
+          r=pathlib.Path('wp-dark-mode/README.md')
+          s=r.read_text()
+          assert 'Current public release: 1.3.18' in s
+          s=s.replace('1.3.18','1.3.19')
+          s=s.replace('an actual in-admin upgrade to a later version still requires testing.','installations using version 1.3.18 or later can discover updates through the canonical manifest.')
+          r.write_text(s)
+          root=pathlib.Path('README.md')
+          s=root.read_text().replace('wp-dark-mode-v1.3.18','wp-dark-mode-v1.3.19')
+          s=s.replace('Theme-aware dark mode with configurable CSS and native update discovery.','Representative template scanning, configurable dark CSS and native update discovery.')
+          prefix,tail=s.split('## About this catalog',1)
+          intro,blocks=prefix.split('## WP GDPR Cookie Consent',1)
+          blocks='## WP GDPR Cookie Consent'+blocks
+          sections=[x.strip() for x in blocks.split('---') if x.strip()]
+          prefixes={'WP Dark Mode':'wp-dark-mode-v','WP GDPR Cookie Consent':'wp-gdpr-cookie-consent-v','Contact Sync':'contact-sync-v'}
+          releases=[r for page in json.load(open(release_file)) for r in page if not r['draft'] and r['published_at']]
+          def display(block):return block.splitlines()[0].removeprefix('## ').split(' — ')[0]
+          def date(block):
+              name=display(block)
+              matches=[r['published_at'] for r in releases if r['tag_name'].startswith(prefixes[name])]
+              if name=='Contact Sync' and not matches:
+                  matches=[r['published_at'] for r in releases if r['tag_name'].startswith('v')]
+              assert matches,name
+              return max(matches)
+          assert len(sections)==3
+          sections.sort(key=display)
+          sections.sort(key=date,reverse=True)
+          assert display(sections[0])=='WP Dark Mode'
+          root.write_text(intro+'\n\n---\n\n'.join(sections)+'\n\n---\n\n## About this catalog'+tail)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wp-dark-mode/updates.json wp-dark-mode/README.md README.md
+          git commit -m "Enable qualified WP Dark Mode 1.3.19 update channel"
+          git push origin HEAD:main
+          for i in $(seq 1 12); do
+            if curl -fsSL "https://raw.githubusercontent.com/$repo/main/wp-dark-mode/updates.json" -o "$RUNNER_TEMP/live.json" && diff -q <(jq -S . wp-dark-mode/updates.json) <(jq -S . "$RUNNER_TEMP/live.json"); then
+              echo "Canonical WordPress update manifest verified"; exit 0
+            fi
+            sleep 5
+          done
+          echo "Manifest pushed but anonymous verification not established"; exit 1
+
+  wordpress-upgrade:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: wpdm-test
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+          tools: wp-cli
+          coverage: none
+      - name: Verify native WordPress upgrade from 1.3.18 to 1.3.19
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/wpdm-test"
+          cd "$RUNNER_TEMP/wpdm-test"
+          wp core download --version=6.8
+          wp config create --dbname=wordpress --dbuser=root --dbpass=wpdm-test --dbhost=127.0.0.1:3306 --skip-check
+          wp core install --url=http://localhost --title="WPDM upgrade fixture" --admin_user=fixture --admin_password=fixture-only-not-production --admin_email=fixture@example.invalid --skip-email
+          curl -fsSL "https://github.com/alessandrosester/releases/releases/download/wp-dark-mode-v1.3.18/wp-dark-mode-1.3.18.zip" -o "$RUNNER_TEMP/old.zip"
+          printf '%s  %s\n' 190e102d6780b31aac5cb4654c93afca9690a975c7b205778266b00371f707f7 "$RUNNER_TEMP/old.zip" | sha256sum -c -
+          wp plugin install "$RUNNER_TEMP/old.zip" --activate
+          test "$(wp plugin get wp-dark-mode --field=version)" = 1.3.18
+          wp eval '$o=get_option("mi_dark_mode_options"); $o["custom_css"]="html[data-wp-dark-mode=dark] .fixture {color:red;}"; update_option("mi_dark_mode_options",$o);'
+          wp eval 'delete_site_transient("update_plugins"); wp_update_plugins(); $u=get_site_transient("update_plugins"); if (($u->response["wp-dark-mode/wp-dark-mode.php"]->new_version ?? "") !== "1.3.19" || count($u->response["wp-dark-mode/wp-dark-mode.php"]->icons ?? [])!==2) throw new RuntimeException("Update not detected");'
+          wp plugin update wp-dark-mode
+          test "$(wp plugin get wp-dark-mode --field=version)" = 1.3.19
+          wp plugin is-active wp-dark-mode
+          wp eval '$o=get_option("mi_dark_mode_options"); if ($o["custom_css"]!=="html[data-wp-dark-mode=dark] .fixture {color:red;}" || !class_exists("WPDM_Scanner")) throw new RuntimeException("Option or runtime regression");'
+          echo "Native WordPress update and existing manual CSS verified."
+          wp eval '$p=MI_Dark_Mode_Plugin::instance(); $p->register_settings(); wp_set_current_user(1); $o=$p->get_options(); $scan=["rules"=>[["selector"=>"body","property"=>"background-color","color"=>"#111111"]]]; $_POST=["nonce"=>wp_create_nonce("wpdm_save_scan"),"revision"=>hash("sha256",wp_json_encode([get_stylesheet(),$o["custom_css"],$o["scan_data"],$o["scan_theme"]])),"scan_data"=>wp_slash(wp_json_encode($scan))]; $_REQUEST=$_POST; $p->save_scan();' > "$RUNNER_TEMP/saved.json"
+          jq -e '.success==true and .data.scan.rules[0].color=="#111111"' "$RUNNER_TEMP/saved.json"
+          wp eval '$o=get_option("mi_dark_mode_options"); if ($o["scan_data"]["rules"][0]["color"]!=="#111111" || $o["custom_css"]!=="html[data-wp-dark-mode=dark] .fixture {color:red;}") throw new RuntimeException("Persisted scan mismatch");'
+          echo "Actual WordPress option persistence after AJAX verified."

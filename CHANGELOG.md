@@ -86,3 +86,5 @@
 CC-038 verification: source run 51191271331 passed PHP 8.3/8.4, JS and FTP verification; standalone private candidate run 51191264060 passed. Public run 51191609655 confirmed 1.0.27 anonymous ZIP, icons, canonical manifest and real WordPress installation/plugin information. The legacy 1.0.24 channel remains pinned to avoid incompatible directory changes; canonical 1.0.26 can discover 1.0.27. Native upgrade from legacy is not claimed. A real subsequent update screen with icons requires the new updater already installed.
 
 Public catalog blocks sorted by actual latest publication timestamps (Cookie Consent, Dark Mode, Contact Sync). Both original icons are GPL-2.0-or-later, 128 and 256 px and verified anonymously. No unrelated release changed.
+
+- DM-015: WP Dark Mode 1.3.19 corrects the actual WordPress sanitizer interaction discovered during live one-click scan verification. Source CI and FTP run 51192621339 passed; public native upgrade and persisted scan verification required.
