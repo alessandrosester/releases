@@ -10,3 +10,5 @@ Prima di qualsiasi intervento, consulta i quattro registri autorevoli alla radic
 Applica le istruzioni dei registri al lavoro richiesto e aggiorna quelli pertinenti senza duplicarne i contenuti. Rispetta le autorizzazioni e i vincoli di pubblicazione del progetto: un obiettivo o un test riuscito non autorizza da solo un deploy. Non aggirare protezioni dei branch o verifiche richieste. Raggruppa modifiche compatibili; per soli aggiornamenti documentali mantieni invariata la versione ed evita build e deploy non necessari.
 
 Se una skill o uno strumento specifico di Codex non è disponibile in Copilot, procedi usando i registri esistenti, senza ricreare la skill. Segnala separatamente risultati verificati, blocchi e collaudi ancora necessari.
+
+Per licenze e pubblicazione seguire la sezione Licenze di AGENTS.md e lo scope dei documenti collegati; non modificare licenze di terze parti né inferire autorizzazioni.

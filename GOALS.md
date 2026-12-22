@@ -6,3 +6,6 @@
 | G-02 | P0 | Integrità e riservatezza | Nessun segreto, materiale privato o dato personale; nessuna modifica a release o policy fuori scope. |
 
 Le regole operative sono in AGENTS.md. Questi obiettivi permanenti non autorizzano nuove pubblicazioni.
+
+## LIC-G — Licenze e tutela del software
+Priorità P1. Gestione delle licenze per titolarità e compatibilità, con criteri di verifica e distribuzione in AGENTS.md; non costituisce autorizzazione a pubblicare.

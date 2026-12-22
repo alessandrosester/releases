@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — Adeguamento licenze (documentazione)
+
+- Policy catalogo PolyForm Strict per materiale originale e scheda specifica Contact Sync; nessuna modifica a APK, tag, asset o manifest. Nessun incremento versione, modifica runtime o nuova pubblicazione software richiesta.
+
 ## 2026-12-22 — Correzione descrizione Contact Sync nel README (documentazione)
 
 - Aggiornata la voce catalogo di Contact Sync nel `README.md` da "pilota, distribuzione disabilitata" ad attiva su canale stable 1.1.03, in coerenza con il manifest `apps/contact-sync/updates.json` e la release pubblicata. Nessuna modifica applicativa, manifest, versione software, build o deploy.

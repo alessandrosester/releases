@@ -13,3 +13,7 @@ See [release procedure](RELEASING.md) and [schema](schema/updates.schema.json).
 
 Original description: # app-releases
 Official software releases and updates
+
+## Licensing / Licenze
+
+[Catalog license](LICENSE.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Contact Sync license / licenza](apps/contact-sync/LICENSE.md). Product-specific terms prevail for each artifact.

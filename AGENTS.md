@@ -10,3 +10,8 @@
 ## Continuità tramite Codex
 
 - Mantieni i quattro registri alla radice (`AGENTS.md`, `GOALS.md`, `TASKS.md`, `CHANGELOG.md`). La skill personale Codex, se disponibile, è opzionale e non sostituisce le istruzioni del repository. In Cloud usa `/goal` con gli obiettivi e le attività approvate; rispettare sempre i gate del progetto. Nessun incremento software, build o deploy per modifiche solo documentali.
+
+### Licenze e proprietà intellettuale
+- Per il software personale di esclusiva titolarità di Alessandro Sester adottare PolyForm Strict 1.0.0, se compatibile con le licenze applicabili; seguire lo scope e le eccezioni in LICENSE.md. Non estendere il copyright alle opere altrui né revocare diritti già concessi. Repository sorgente privato salvo autorizzazione esplicita; distribuzione pubblica solo tramite canali approvati.
+- Prima della release: inventario SBOM delle dipendenze risolte e del pacchetto effettivo (incluse transitive, native, asset, modelli e font); preservare licenze, attribuzioni, eventuali obblighi copyleft e offerta del sorgente; verificare diritti di redistribuzione e termini dei servizi. Bloccare nuovi rilasci in presenza di incompatibilità o evidenze mancanti secondo i gate vigenti; registrare esito e autorizzazioni, non inferire approvazione da un audit parziale.
+- Includere testo integrale della licenza applicabile, avvisi terze parti e informativa IT/EN nel README, nei pacchetti e nella sezione Informazioni ove applicabile. Firma e offuscamento se compatibili, test e verifica integrità. Nessuna modifica alle release immutabili o ai manifest senza un nuovo ciclo autorizzato. Sole modifiche documentali: versione invariata.
