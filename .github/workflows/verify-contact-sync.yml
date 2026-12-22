@@ -25,6 +25,9 @@ jobs:
             diff -u <(jq -S . "$path/updates.json") <(jq -S . "$repo.json")
           done
           diff -u <(jq -S 'del(.release.downloadUrl)' releases.json) <(jq -S 'del(.release.downloadUrl)' app-releases.json)
+          version="$(jq -er .release.version releases.json)"
+          curl -fsSL "https://api.github.com/repos/alessandrosester/releases/releases/tags/contact-sync-v$version" -o release.json
+          jq -e --arg title "Contact Sync $version" '.name==$title and .draft==false and .prerelease==false' release.json >/dev/null
           for repo in releases app-releases; do
             url="$(jq -er .release.downloadUrl "$repo.json")"
             [[ "$url" == "https://github.com/alessandrosester/$repo/releases/download/"* ]]

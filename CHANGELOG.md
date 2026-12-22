@@ -2,7 +2,7 @@
 
 ## 2026-12-22 — English release naming
 
-- Specify English release display titles and descriptions; no software version, tag, asset or manifest change.
+- Specify English release display titles and descriptions. Existing names normalized to Contact Sync 1.1.01–1.1.03; title-only CI verified existing tags, assets and draft states. Add release title validation to public verification workflow; no software version, asset or manifest change.
 
 ## 2026-12-22 — Catalog layout migration
 

@@ -18,3 +18,5 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 - MIG-01: Rename and browser checks of both manifest endpoints completed; anonymous full APK size and SHA-256 verified for both URLs by successful GitHub Actions run 51103200704; real-device upgrade and 1.1.04 release pipeline remain pending.
 
 - TITLE-EN: Enforce English public release title and description conventions; correct existing titles only, without modifying release assets or tags.
+
+- TITLE-EN complete: title-only workflow 51107958523 succeeded; 1.1.01–1.1.03 renamed and the empty 1.1.00 draft preserved. Tag/asset/draft checks passed. Verify English title on each catalog update.
