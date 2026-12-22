@@ -4,10 +4,10 @@ Official software downloads and updates by **Alessandro Sester**.
 
 ## WP Dark Mode — WordPress
 
-Theme-aware dark mode with configurable CSS and native update discovery. GPL-2.0-or-later.
+Representative template scanning, configurable dark CSS and native update discovery. GPL-2.0-or-later.
 
 - **[Download the latest ZIP](wp-dark-mode/README.md)**
-- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.15)
+- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.16)
 - [License](wp-dark-mode/LICENSE.md)
 
 ---

@@ -1,13 +1,13 @@
 # WP Dark Mode
 
-Theme-aware dark mode for WordPress with editable CSS, automatic color adaptation, accessible switch and saved preferences. Licensed GPL-2.0-or-later.
+Representative template scanning and theme-aware dark mode for WordPress with editable CSS, automatic color adaptation, accessible switch and saved preferences. Licensed GPL-2.0-or-later.
 
-**Current public release: 1.3.15 (stable)**
+**Current public release: 1.3.16 (stable)**
 
-- [Download installable ZIP](https://github.com/alessandrosester/releases/releases/download/wp-dark-mode-v1.3.15/wp-dark-mode-1.3.15.zip)
-- [Release and checksum](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.15)
+- [Download installable ZIP](https://github.com/alessandrosester/releases/releases/download/wp-dark-mode-v1.3.16/wp-dark-mode-1.3.16.zip)
+- [Release and checksum](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.16)
 
-Use WordPress Plugins → Add New → Upload Plugin; replace older WP Dark Mode installations once. Existing options are preserved. Future updates are optional in WordPress; an actual in-admin upgrade to a later version still requires testing.
+Use WordPress Plugins → Add New → Upload Plugin; replace older WP Dark Mode installations once. Existing options are preserved. Future updates are optional in WordPress; installations using version 1.3.15 or later can discover updates through the canonical manifest.
 
 ## Compatibility
 
