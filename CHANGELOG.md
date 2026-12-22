@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — Correzione descrizione Contact Sync nel README (documentazione)
+
+- Aggiornata la voce catalogo di Contact Sync nel `README.md` da "pilota, distribuzione disabilitata" ad attiva su canale stable 1.1.03, in coerenza con il manifest `apps/contact-sync/updates.json` e la release pubblicata. Nessuna modifica applicativa, manifest, versione software, build o deploy.
+
 ## 2026-12-18 — Rimozione skill dal repository (documentazione)
 
 - Rimossa la copia della skill Codex dal repository su richiesta dell'utente; mantenuti i quattro registri principali e le regole del progetto. Nessuna modifica applicativa, build o deploy.
