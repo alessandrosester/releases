@@ -53,3 +53,7 @@ This record does not authorize new publications. Add only explicitly approved ac
 
 
 - DM-012: Owner explicitly authorized WP Dark Mode 1.3.16 public GPL ZIP. Source CI and FTP run 51186220588 passed on PHP 7.4/8.3/8.4 with JS and rendered browser regression. Allowlisted nine-file ZIP, SHA-256 dc639c0c2cc73b8cbe54d1a16343c7526226e03d6e714b4117dce0e4f699399a, 37962 bytes. Publish and verify anonymous asset before replacing 1.3.15 manifest; real WordPress upgrade fixture pending.
+
+
+- DM-012: 1.3.16 publication, anonymous ZIP verification, manifest activation and actual WordPress 1.3.15 → 1.3.16 upgrade in temporary WordPress 6.8 succeeded (51186684327); manual option retained.
+- DM-013: 1.3.17 authorized follow-up; source CI/FTP run 51187371298 succeeded. Nine-file GPL ZIP SHA-256 2aabef8259c3ea4b26764abac96d95bd7dca92841986d43b637f64fd3a7b9fe9, 38216 bytes. Publish and verify before manifest activation; upgrade fixture pending.
