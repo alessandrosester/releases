@@ -44,3 +44,6 @@ Public release titles and release descriptions must be in English. Use the canon
 - Progressively translate existing project documentation into English while preserving meaning, technical instructions and links. Documentation-only changes do not require a software version increment, build, deployment or new release.
 
 - Owner explicitly approved public WP Dark Mode distribution. Qualified 1.3.15 candidate from source commit 0368c19f453c08e70ab128e1d5022c518f04a407; PHP 7.4/8.3/8.4 regression checks and FTP workflow 51183068454 succeeded. Review the allowlisted seven-file GPL ZIP and verify SHA-256 6d6b0a44861549202a162e0a84abffe7d6023a0c4b1e09c9f91c59abaa681e7f (29111 bytes) before enabling the manifest. Earlier installations need a one-time manual installation; real in-admin upgrade to a subsequent version remains pending.
+
+
+- DM-012: Owner explicitly authorized WP Dark Mode 1.3.16 public GPL ZIP. Source CI and FTP run 51186220588 passed on PHP 7.4/8.3/8.4 with JS and rendered browser regression. Allowlisted nine-file ZIP, SHA-256 dc639c0c2cc73b8cbe54d1a16343c7526226e03d6e714b4117dce0e4f699399a, 37962 bytes. Publish and verify anonymous asset before replacing 1.3.15 manifest; real WordPress upgrade fixture pending.

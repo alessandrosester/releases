@@ -68,3 +68,6 @@
 - Prepare approved WP Dark Mode 1.3.15 GPL ZIP and isolated canonical update manifest; publication verification pending.
 
 - DM-011: WP Dark Mode 1.3.15 completed PHP 7.4/8.3/8.4 and JS regression checks plus FTP verification (51183068454). Public GPL ZIP and anonymous checksum/size verification succeeded (51183331189); canonical manifest enabled. A Cold Winter 1.3.13 requires one manual installation of 1.3.15 before future native updates; actual WordPress upgrade to a subsequent release remains untested.
+
+
+- DM-012: Owner explicitly authorized WP Dark Mode 1.3.16 public GPL ZIP. Source CI and FTP run 51186220588 passed on PHP 7.4/8.3/8.4 with JS and rendered browser regression. Allowlisted nine-file ZIP, SHA-256 dc639c0c2cc73b8cbe54d1a16343c7526226e03d6e714b4117dce0e4f699399a, 37962 bytes. Publish and verify anonymous asset before replacing 1.3.15 manifest; real WordPress upgrade fixture pending.
