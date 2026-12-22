@@ -2,7 +2,7 @@
 
 ## 2026-12-22 — Catalog layout migration
 
-- Root project directory and English catalog/individual documentation; preserve the old manifest and license. No changes to existing APK assets, version or minimum-version policy. Rename and end-to-end migration verification pending.
+- Root project directory and English catalog/individual documentation; preserve the old manifest and license. No changes to existing APK assets, version or minimum-version policy. Repository renamed to releases. Both the legacy and new raw endpoints returned the 1.1.03 manifest after renaming; anonymous APK checksum and device update verification remain pending.
 
 ## 2026-12-22 — Semplificazione testi licenza (documentazione)
 

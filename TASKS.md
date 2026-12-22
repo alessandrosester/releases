@@ -14,3 +14,5 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 | LIC-AUDIT | P1 | DA FARE | Verificare licenza e avvisi per ogni nuova release, includendo il testo nel pacchetto e negli allegati. Dipende dai pacchetti effettivi e dalla verifica delle licenze; nessuna approvazione implicita. |
 
 | MIG-01 | P0 | In progress | Root Contact Sync catalog and compatibility manifest, rename and anonymous endpoint verification; update publisher and app with new/legacy URL support. No old path deletion. |
+
+- MIG-01: Rename and browser checks of both manifest endpoints completed; anonymous full APK digest and real-device update require CI/device verification.

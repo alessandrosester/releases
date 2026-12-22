@@ -1,0 +1,34 @@
+name: Verify Contact Sync public distribution
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'contact-sync/updates.json'
+      - 'apps/contact-sync/updates.json'
+      - '.github/workflows/verify-contact-sync.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify both public manifests and APK downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in 'releases/contact-sync' 'app-releases/apps/contact-sync'; do
+            repo="${pair%%/*}"
+            path="${pair#*/}"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/alessandrosester/$repo/main/$path/updates.json?ref=$GITHUB_SHA" -o "$repo.json"
+            diff -u <(jq -S . "$path/updates.json") <(jq -S . "$repo.json")
+          done
+          diff -u <(jq -S 'del(.release.downloadUrl)' releases.json) <(jq -S 'del(.release.downloadUrl)' app-releases.json)
+          for repo in releases app-releases; do
+            url="$(jq -er .release.downloadUrl "$repo.json")"
+            [[ "$url" == "https://github.com/alessandrosester/$repo/releases/download/"* ]]
+            curl -fsSL --retry 3 --max-time 600 "$url" -o check.apk
+            [[ "$(stat -c %s check.apk)" == "$(jq -er .release.sizeBytes "$repo.json")" ]]
+            printf '%s  check.apk\n' "$(jq -er .release.sha256 "$repo.json")" | sha256sum -c -
+          done

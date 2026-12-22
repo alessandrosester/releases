@@ -6,17 +6,17 @@ An independent Android application for synchronizing WhatsApp contact photos wit
 
 **Current public release: 1.1.03 (stable)**
 
-- [Download APK](https://github.com/alessandrosester/app-releases/releases/download/contact-sync-v1.1.03/ContactPhotoSync-1.1.03.apk)
-- [Release details, SHA-256 checksum, privacy notice and third-party notices](https://github.com/alessandrosester/app-releases/releases/tag/contact-sync-v1.1.03)
+- [Download APK](https://github.com/alessandrosester/releases/releases/download/contact-sync-v1.1.03/ContactPhotoSync-1.1.03.apk)
+- [Release details, SHA-256 checksum, privacy notice and third-party notices](https://github.com/alessandrosester/releases/releases/tag/contact-sync-v1.1.03)
 - [Machine-readable update manifest](updates.json)
 
 Requires Android 10 (API 29) or later. Download the APK, allow installation from the downloading application if prompted, and follow Android's installation instructions. For an existing installation, use the in-app update prompt to preserve app data; Android verifies the signing identity. Read the release's privacy notice and in-app disclosures before using the optional integrations.
 
 ## Release history
 
-- [1.1.03](https://github.com/alessandrosester/app-releases/releases/tag/contact-sync-v1.1.03)
-- [1.1.02](https://github.com/alessandrosester/app-releases/releases/tag/contact-sync-v1.1.02)
-- [1.1.01](https://github.com/alessandrosester/app-releases/releases/tag/contact-sync-v1.1.01)
+- [1.1.03](https://github.com/alessandrosester/releases/releases/tag/contact-sync-v1.1.03)
+- [1.1.02](https://github.com/alessandrosester/releases/releases/tag/contact-sync-v1.1.02)
+- [1.1.01](https://github.com/alessandrosester/releases/releases/tag/contact-sync-v1.1.01)
 
 ## License
 
