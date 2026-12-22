@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — Semplificazione testi licenza (documentazione)
+
+- Licenza corrente riportata in forma sintetica, senza date o versioni nella dichiarazione; testo integrale e diritti di terzi invariati. Nessun aggiornamento software o manifest.
+
 ## 2026-12-22 — Adeguamento licenze (documentazione)
 
 - Policy catalogo PolyForm Strict per materiale originale e scheda specifica Contact Sync; nessuna modifica a APK, tag, asset o manifest. Nessun incremento versione, modifica runtime o nuova pubblicazione software richiesta.

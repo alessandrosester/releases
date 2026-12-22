@@ -16,4 +16,4 @@ Official software releases and updates
 
 ## Licensing / Licenze
 
-[Catalog license](LICENSE.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Contact Sync license / licenza](apps/contact-sync/LICENSE.md). Product-specific terms prevail for each artifact.
+**PolyForm Strict License 1.0.0** per il materiale originale del catalogo / for original catalog material. Uso personale e scolastico gratuito / free personal and educational use. Le applicazioni hanno licenze proprie / products retain their own licenses. [Catalogo](LICENSE.md) · [Contatti ← WhatsApp](apps/contact-sync/LICENSE.md) · [Terze parti](THIRD-PARTY-NOTICES.md).

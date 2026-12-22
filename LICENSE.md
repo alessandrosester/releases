@@ -1,14 +1,10 @@
-# License scope / Ambito della licenza
+# Licenza / License
 
 Copyright © 2026 Alessandro Sester. All rights reserved.
 
-This license applies to Alessandro Sester's original catalog software and documentation only. Each downloadable product has its own license; this catalog does not relicense third-party artifacts or confer rights to private repositories. / Si applica solo al codice e alla documentazione originali del catalogo; ogni prodotto scaricabile ha una licenza distinta.
+**IT — PolyForm Strict License 1.0.0.** Si applica al materiale originale del catalogo, non automaticamente alle applicazioni distribuite. Uso gratuito personale, scolastico, didattico, formativo e di ricerca non commerciale, oltre agli usi istituzionali previsti dal testo ufficiale. Sfruttamento commerciale, modifica e redistribuzione richiedono separata autorizzazione o diritti applicabili per legge. Non è software open source. Restano validi i diritti precedenti e quelli di terzi.
 
-**IT:** Uso gratuito personale, scolastico, didattico, formativo e di ricerca non commerciale nei termini di PolyForm Strict 1.0.0. Non è un software open source. Gli usi delle istituzioni contemplati dalla licenza restano consentiti; sono esclusi modifica e redistribuzione senza distinta autorizzazione, fatti salvi i diritti inderogabili e quelli di terzi.
-
-**EN:** Free personal, educational, training and noncommercial research use under PolyForm Strict 1.0.0, including the institutional uses expressly allowed by its terms. This is not open source. Modification and redistribution require separate permission, subject to mandatory law and third-party rights.
-
-Third-party material remains under its respective terms; previous valid grants and mandatory legal rights are unaffected. This license does not authorize distribution of private source, confidential files, data, third-party weights or separately licensed components. / I materiali di terzi mantengono le proprie condizioni; restano validi i diritti già concessi e quelli inderogabili di legge. Il presente avviso non autorizza la pubblicazione dei sorgenti privati, dei dati né degli asset di terzi.
+**EN — PolyForm Strict License 1.0.0.** Free personal, educational, training and noncommercial research use of eligible original work, including permitted institutional uses. Commercial exploitation, modification and redistribution require separate permission or applicable legal rights. Not open-source software. Previous valid grants and third-party rights remain unaffected.
 
 ---
 
