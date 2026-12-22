@@ -48,3 +48,5 @@ This record does not authorize new publications. Add only explicitly approved ac
 - WP Dark Mode 1.3.15: candidate qualification and FTP passed; public publication workflow and real upgrade verification pending.
 
 - DM-011: WP Dark Mode 1.3.15 completed PHP 7.4/8.3/8.4 and JS regression checks plus FTP verification (51183068454). Public GPL ZIP and anonymous checksum/size verification succeeded (51183331189); canonical manifest enabled. A Cold Winter 1.3.13 requires one manual installation of 1.3.15 before future native updates; actual WordPress upgrade to a subsequent release remains untested.
+
+- CATALOG-ORDER-20261222 (P2): Documentation-only update. Root product blocks sorted by latest published GitHub release timestamp: WP Dark Mode 1.3.15 (22:12:34 UTC), WP GDPR Cookie Consent 1.0.24 (17:04:39 UTC), Contact Sync 1.1.04 (16:27:48 UTC). Canonical ordering rule recorded in AGENTS.md; no binaries, version codes or update manifests changed.

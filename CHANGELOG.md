@@ -1,5 +1,9 @@
 # Distribution catalog changelog
 
+## 2026-12-22 — Public catalog ordering (documentation only)
+
+- Sort root README product sections by their latest published GitHub Release timestamp, newest first: WP Dark Mode, WP GDPR Cookie Consent, Contact Sync. Make this a permanent repository rule for subsequent publications. No application version, update manifest, artifact or software deployment changed.
+
 ## 2026-12-22 — English catalog records (documentation only)
 
 - Translate the catalog operational instructions, goals, tasks and changelog into English. Product licenses, release assets, manifests and versions unchanged.

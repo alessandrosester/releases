@@ -7,6 +7,12 @@
 - Client must verify download origin, digest, size, package identity, version and signer; preserve recovery/access to data. Default no telemetry, no client tokens, no server backend. Do not invent installation counts from downloads.
 - Use least privilege for CI, restrict publishing to approved maintainers, no credential in source, mobile app or public metadata. Future projects adopt manifest contract by default where applicable, but no unrequested product code/visibility changes.
 
+
+## Catalog presentation order
+
+- Present product sections in the root `README.md` in descending order of the latest **published, non-draft GitHub Release** for each product (`published_at`), newest first. Show each product only once, regardless of earlier versions; do not sort by application version across products, folder name, commit time or manual addition order. Ignore drafts and unpublished candidates. For an exact timestamp tie, sort by product display name ascending for deterministic output.
+- When publishing or updating a public product, verify release timestamps and place its README block in the correct chronological position without changing other products' manifests, assets, license or release metadata. Keep product-specific release history in its own README. Documentation-only reordering requires no application version increment, build or deployment.
+
 ## Continuity through Codex
 
 - Maintain the four root records (`AGENTS.md`, `GOALS.md`, `TASKS.md`, `CHANGELOG.md`). The personal Codex skill, if available, is optional and does not replace repository instructions. In Cloud use `/goal` with approved objectives and activities; always respect project gates. No software increment, build or deployment for documentation-only changes.

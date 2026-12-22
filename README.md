@@ -2,14 +2,13 @@
 
 Official software downloads and updates by **Alessandro Sester**.
 
-## Contact Sync — Android
+## WP Dark Mode — WordPress
 
-Synchronize WhatsApp contact photos with your Android address book, with local matching, review and backup controls.
+Theme-aware dark mode with configurable CSS and native update discovery. GPL-2.0-or-later.
 
-- **[Download the latest APK](contact-sync/README.md#download)**
-- [Project documentation](contact-sync/README.md)
-- [Release history](contact-sync/README.md#release-history)
-- [License](contact-sync/LICENSE.md)
+- **[Download the latest ZIP](wp-dark-mode/README.md)**
+- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.15)
+- [License](wp-dark-mode/LICENSE.md)
 
 ---
 
@@ -24,13 +23,14 @@ Cookie consent preferences, Google Consent Mode v2, Meta Pixel and cookie invent
 
 ---
 
-## WP Dark Mode — WordPress
+## Contact Sync — Android
 
-Theme-aware dark mode with configurable CSS and native update discovery. GPL-2.0-or-later.
+Synchronize WhatsApp contact photos with your Android address book, with local matching, review and backup controls.
 
-- **[Download the latest ZIP](wp-dark-mode/README.md)**
-- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-dark-mode-v1.3.15)
-- [License](wp-dark-mode/LICENSE.md)
+- **[Download the latest APK](contact-sync/README.md#download)**
+- [Project documentation](contact-sync/README.md)
+- [Release history](contact-sync/README.md#release-history)
+- [License](contact-sync/LICENSE.md)
 
 ---
 

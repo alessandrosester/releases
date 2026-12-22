@@ -25,3 +25,5 @@ Public release titles and release descriptions must be in English. Use the canon
 - Follow the [Repository Language Policy](../AGENTS.md#repository-language-policy) for all repository work; use English and preserve the documented exceptions. Conversations and reports addressed to Alessandro Sester remain in Italian.
 
 - WP Dark Mode follows the canonical release and per-product manifest rules; the one-time 1.3.15 publisher is not standing approval.
+
+- Follow `AGENTS.md` catalog presentation order: in the root README, place one block per product by latest published GitHub Release `published_at` descending, excluding drafts. Recheck order whenever adding or updating a public release; documentation-only reordering has no software release or build.
