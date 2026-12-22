@@ -1,5 +1,10 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — Repository language policy (documentation only)
+
+- Establish the English-language repository policy and align project instructions and records. No software version, build, deployment or release change.
+
+
 ## 2026-12-22 — Catalog licensing policy clarification (documentation only)
 
 - Clarify GPL-2.0-or-later for WordPress plugins and PolyForm Strict License 1.0.0 for other software where compatible; preserve product-specific licensing, third-party notices and existing links. Align catalog README, LICENSE.md, AGENTS.md, Copilot instructions and project records. No software version, release, asset, manifest, build or deployment change.

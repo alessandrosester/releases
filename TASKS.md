@@ -35,3 +35,10 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 - Owner approved GPL-2.0-or-later for original WordPress plugin code and explicit public ZIP distribution of WP GDPR Cookie Consent 1.0.24 only. Private source candidate 51117220232 passed PHP 8.0/8.3/8.4 and Node tests; approved ZIP contains 10 exact source-commit files, full GPL text, notices, no private config; SHA-256 5b100cc8e698c441989126f88b8f71224615e5132cc99a5794352882928c17d2, 58849 bytes. Publish exact ZIP with English title and verify public asset before activating manifest. General GPL grant is not approval to publish other packages. Real WordPress update installation will require a subsequent version and staging test; WordPress.org listing requires separate review.
 
 - GPL/PUB-104 complete: owner authorized ZIP distribution under GPL-2.0-or-later. Private candidate run 51117220232 succeeded (all PHP/Node tests), site FTP run 51117225728 succeeded; 20 mirror files identical. Public release run 51117850844 passed, 1.0.24 ZIP 58849 bytes SHA-256 5b100cc8e698c441989126f88b8f71224615e5132cc99a5794352882928c17d2 verified anonymously; canonical manifest enabled. No other private source or plugin package published. Real WordPress upgrade to a subsequent version and WordPress.org listing review pending. Future releases require qualifying exact ZIP and publishing to public catalog; the one-time 1.0.24 publisher is not a standing automated approval.
+
+## Repository language
+
+| ID | Priority | Status | Activity / dependencies |
+|---|---|---|---|
+| LANG-20261222 | High | Implemented (documentation) | Establish the Repository Language Policy and link it from repository-level Copilot instructions. No software changes or publication. |
+| LANG-MIGRATION | Normal | Ongoing | Progressively translate existing documentation when touched; depends on preservation of technical meaning, localization, licenses and third-party content. |
