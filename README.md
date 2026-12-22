@@ -13,6 +13,17 @@ Synchronize WhatsApp contact photos with your Android address book, with local m
 
 ---
 
+## WP GDPR Cookie Consent — WordPress
+
+Cookie consent preferences, Google Consent Mode v2, Meta Pixel and cookie inventory. GPL-2.0-or-later.
+
+- **[Download the latest ZIP](wp-gdpr-cookie-consent/README.md)**
+- [Configuration guide](wp-gdpr-cookie-consent/CONFIGURATION.md)
+- [Release details](https://github.com/alessandrosester/releases/releases/tag/wp-gdpr-cookie-consent-v1.0.24)
+- [License](wp-gdpr-cookie-consent/LICENSE.md)
+
+---
+
 ## About this catalog
 
 Only approved public packages are distributed here. Development repositories remain separate. Each product has its own update manifest and release tags; the repository-wide latest release is not a product-specific update channel.

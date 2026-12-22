@@ -4,6 +4,13 @@
   "slug": "wp-gdpr-cookie-consent",
   "plugin": "gdpr-cookie-consent/gdpr-cookie-consent.php",
   "channel": "stable",
-  "enabled": false,
-  "release": null
+  "enabled": true,
+  "release": {
+    "version": "1.0.24",
+    "downloadUrl": "https://github.com/alessandrosester/releases/releases/download/wp-gdpr-cookie-consent-v1.0.24/wp-gdpr-cookie-consent-1.0.24.zip",
+    "sha256": "5b100cc8e698c441989126f88b8f71224615e5132cc99a5794352882928c17d2",
+    "sizeBytes": 58849,
+    "requiresPhp": "8.0",
+    "requiresWp": "6.4"
+  }
 }
