@@ -51,3 +51,7 @@ Public release titles and release descriptions must be in English. Use the canon
 
 - DM-012: 1.3.16 publication, anonymous ZIP verification, manifest activation and actual WordPress 1.3.15 → 1.3.16 upgrade in temporary WordPress 6.8 succeeded (51186684327); manual option retained.
 - DM-013: 1.3.17 authorized follow-up; source CI/FTP run 51187371298 succeeded. Nine-file GPL ZIP SHA-256 2aabef8259c3ea4b26764abac96d95bd7dca92841986d43b637f64fd3a7b9fe9, 38216 bytes. Publish and verify before manifest activation; upgrade fixture pending.
+
+## WordPress plugin icons
+
+Every public WordPress plugin must have an original product-specific icon in PNG format at 128x128 and 256x256 pixels, with stable public HTTPS URLs in the distribution catalog. Include icon metadata in the native WordPress update response (`icons` keys `1x` and `2x`) and plugin information where supported. Verify anonymous image access, dimensions, licensing and actual update-screen rendering before qualifying a new release. Preserve existing immutable packages and update integrity checks.
