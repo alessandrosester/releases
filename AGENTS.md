@@ -55,3 +55,5 @@ Public release titles and release descriptions must be in English. Use the canon
 ## WordPress plugin icons
 
 Every public WordPress plugin must have an original product-specific icon in PNG format at 128x128 and 256x256 pixels, with stable public HTTPS URLs in the distribution catalog. Include icon metadata in the native WordPress update response (`icons` keys `1x` and `2x`) and plugin information where supported. Verify anonymous image access, dimensions, licensing and actual update-screen rendering before qualifying a new release. Preserve existing immutable packages and update integrity checks.
+
+- DM-014 / CC-038: owner authorized both public packages; source PHP/Node/browser tests and FTP verification passed (51191271206, 51191271331). Icon previews and canonical update manifests are part of the publication gate.

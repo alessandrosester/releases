@@ -78,3 +78,5 @@
 
 
 - DM-012/DM-013 verification: 1.3.16 CI/FTP run 51186220588; public ZIP and native WordPress 1.3.15→1.3.16 upgrade run 51186684327 succeeded. 1.3.17 CI/FTP run 51187371298; public ZIP (38216 bytes, SHA-256 2aabef8259c3ea4b26764abac96d95bd7dca92841986d43b637f64fd3a7b9fe9), canonical manifest and native WordPress 1.3.16→1.3.17 upgrade run 51187641038 succeeded. Live settings served scanner.js?ver=1.3.17; both scans completed 14/14 viewport samples with 148 candidate declarations, 2681 text checks, 714 below 4.5:1 and 184 unknown backgrounds. Grouped preview decreased from 2218868 to 230511 characters (17 groups). No production scan settings saved; contrast remediation and JS-only/interactive visual coverage remain open. No accessibility certification.
+
+- WP Dark Mode 1.3.18 and WP GDPR Cookie Consent 1.0.27: qualified source CI and FTP; owner-approved staged public distribution with original icons and verified update metadata.

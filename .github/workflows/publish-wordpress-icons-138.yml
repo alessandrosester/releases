@@ -1,0 +1,183 @@
+name: Publish qualified WordPress plugins 1.3.18 and 1.0.27
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-wordpress-icons-138.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wp-dark-mode-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'alessandrosester/releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate approved packages, icon assets and anonymous distribution
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=alessandrosester/releases
+          [[ "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" == "$GITHUB_SHA" ]]
+          jq -e '.enabled==true and .release.version=="1.3.17"' wp-dark-mode/updates.json
+          jq -e '.enabled==true and .release.version=="1.0.24"' wp-gdpr-cookie-consent/updates.json
+          test ! -f wp-gdpr-cookie-consent/updates-wp-cookie-consent.json
+          for plugin in wp-dark-mode wp-gdpr-cookie-consent; do
+            for n in 128 256; do
+              f="$plugin/assets/icon-${n}x${n}.png"
+              curl -fsSL --retry 5 "https://raw.githubusercontent.com/$repo/main/$f" -o "$RUNNER_TEMP/icon.png"
+              cmp "$f" "$RUNNER_TEMP/icon.png"
+              python3 -c 'import struct,sys; b=open(sys.argv[1],"rb").read(); assert b[:8]==b"\x89PNG\r\n\x1a\n"; assert struct.unpack(">II",b[16:24])==(int(sys.argv[2]),)*2' "$f" "$n"
+            done
+          done
+          publish() (
+            set -euo pipefail
+            slug="$1"; v="$2"; title="$3"; blob="$4"; digest="$5"; size="$6"; folder="$7"; license="$8"; notes="$9"
+            tag="$slug-v$v"; zip="$slug-$v.zip"
+            mkdir -p "$RUNNER_TEMP/$slug"; cd "$RUNNER_TEMP/$slug"
+            gh api "repos/$repo/git/blobs/$blob" --jq .content | base64 --decode > "$zip"
+            [[ "$(stat -c %s "$zip")" == "$size" ]]
+            printf '%s  %s\n' "$digest" "$zip" | sha256sum -c -
+            python3 - "$zip" "$folder" "$v" <<'PYTHON'
+          import zipfile,sys
+          p,folder,v=sys.argv[1:]
+          allowed={'wp-dark-mode':['wp-dark-mode.php','scanner.php','updates.php','assets/css/mi-dark-mode.css','assets/js/mi-dark-mode.js','assets/js/scanner.js','readme.txt','LICENSE.md','THIRD-PARTY-NOTICES.md'],'wp-cookie-consent':['wp-cookie-consent.php','languages.php','catalog.php','inventory.php','updates.php','assets/banner.css','assets/consent.js','LICENSE.md','THIRD-PARTY-NOTICES.md','CONFIGURATION.md']}[folder]
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==len(allowed) and set(z.namelist())=={folder+'/'+n for n in allowed}
+              h=z.read(folder+'/'+folder+'.php').decode()
+              assert 'Version: '+v in h and 'License: GPL-2.0-or-later' in h
+          PYTHON
+            printf '%s  %s\n' "$digest" "$zip" > SHA256SUMS.txt
+            id="$(gh api --paginate "repos/$repo/releases?per_page=100" --jq ".[]|select(.tag_name==\"$tag\")|.id")"
+            if [[ -z "$id" ]]; then
+              gh api --method POST "repos/$repo/releases" -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" -f name="$title" -f body="$notes" -F draft=true -F prerelease=false -f make_latest=false > created.json
+              id="$(jq -er .id created.json)"
+            fi
+            gh api "repos/$repo/releases/$id" > release.json
+            jq -e --arg tag "$tag" '.tag_name==$tag and .prerelease==false' release.json
+            for name in "$zip" SHA256SUMS.txt; do
+              d="sha256:$(sha256sum "$name" | cut -d' ' -f1)"; n="$(stat -c %s "$name")"
+              if jq -e --arg name "$name" 'any(.assets[];.name==$name)' release.json >/dev/null; then
+                jq -e --arg name "$name" --arg digest "$d" --argjson size "$n" 'any(.assets[];.name==$name and .digest==$digest and .size==$size)' release.json >/dev/null
+              else
+                jq -e '.draft==true' release.json
+                curl -fsS --max-time 120 -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@$name" "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$name" > upload.json
+                jq -e --arg name "$name" --arg digest "$d" --argjson size "$n" '.name==$name and .digest==$digest and .size==$size' upload.json
+              fi
+            done
+            [[ "$(gh api "repos/$repo/branches/main" --jq .commit.sha)" == "$GITHUB_SHA" ]]
+            if jq -e '.draft==true' release.json >/dev/null; then
+              gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=false -f make_latest=false > published.json
+              jq -e '.draft==false' published.json
+            fi
+            curl -fsSL --retry 5 --max-time 120 "https://github.com/$repo/releases/download/$tag/$zip" -o public.zip
+            printf '%s  public.zip\n' "$digest" | sha256sum -c -
+          )
+          publish wp-dark-mode 1.3.18 "WP Dark Mode 1.3.18" 94d2b90dec004e254a0ab8933d1e2e269434b448 190e102d6780b31aac5cb4654c93afca9690a975c7b205778266b00371f707f7 41702 wp-dark-mode GPL "One-click scan persistence, residual contrast repair, neutral gradient and SVG logo fallback, and native update icons. No paid AI."
+          publish wp-gdpr-cookie-consent 1.0.27 "WP GDPR Cookie Consent 1.0.27" 4eca48cf73bf6a0ba9ed6f8e84f3f58cd1f9d122 a8e431c6762ff8cedbce92d663f93536c2638f2b3a0c90155c2b07686761a3d4 59171 wp-cookie-consent GPL "Native update icons and canonical update channel. Legacy installations require a one-time migration to wp-cookie-consent."
+          gh api --paginate --slurp "repos/$repo/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          python3 - "$RUNNER_TEMP/releases.json" <<'PYTHON'
+          import json,sys,pathlib
+          def write(p,d):pathlib.Path(p).write_text(json.dumps(d,indent=2)+'\n')
+          for slug,folder,v,digest,size,php,wp,manifest in [
+              ('wp-dark-mode','wp-dark-mode','1.3.18','190e102d6780b31aac5cb4654c93afca9690a975c7b205778266b00371f707f7',41702,'7.4','5.8','updates.json'),
+              ('wp-gdpr-cookie-consent','wp-cookie-consent','1.0.27','a8e431c6762ff8cedbce92d663f93536c2638f2b3a0c90155c2b07686761a3d4',59171,'8.0','6.4','updates-wp-cookie-consent.json')]:
+              url=f'https://github.com/alessandrosester/releases/releases/download/{slug}-v{v}/{slug}-{v}.zip'
+              write(f'{slug}/{manifest}',dict(schemaVersion=1,type='wordpress-plugin',slug=slug,plugin=f'{folder}/{folder}.php',channel='stable',enabled=True,release=dict(version=v,downloadUrl=url,sha256=digest,sizeBytes=size,requiresPhp=php,requiresWp=wp)))
+              p=pathlib.Path(slug+'/README.md');s=p.read_text().replace('1.3.17' if slug=='wp-dark-mode' else '1.0.24',v)
+              if slug=='wp-gdpr-cookie-consent':
+                  s=s.replace('Automatic updates are optional in WordPress; an actual in-admin upgrade to a future version still requires testing.','Canonical installations (wp-cookie-consent) discover updates automatically. Legacy gdpr-cookie-consent installations must migrate once; the legacy feed remains pinned to 1.0.24. Preserve settings and do not activate both copies.')
+                  s=s.replace('[Update manifest](updates.json)','[Canonical update manifest](updates-wp-cookie-consent.json) · [Legacy manifest](updates.json)').replace('All rights reserved, subject to applicable licenses.','GPL-2.0-or-later.')
+              p.write_text(s)
+          p=pathlib.Path('updates.json');d=json.loads(p.read_text())
+          for app in d['apps']:
+              if app['slug']=='wp-gdpr-cookie-consent':
+                  app.update(appId='wp-cookie-consent/wp-cookie-consent.php',manifest='wp-gdpr-cookie-consent/updates-wp-cookie-consent.json',legacyManifest='wp-gdpr-cookie-consent/updates.json')
+          write(p,d)
+          p=pathlib.Path('README.md');s=p.read_text().replace('wp-dark-mode-v1.3.17','wp-dark-mode-v1.3.18').replace('wp-gdpr-cookie-consent-v1.0.24','wp-gdpr-cookie-consent-v1.0.27')
+          prefix,tail=s.split('## About this catalog',1)
+          intro,blocks=prefix.split('## WP Dark Mode',1)
+          sections=[x.strip() for x in ('## WP Dark Mode'+blocks).split('---') if x.strip()]
+          prefixes={'WP Dark Mode':'wp-dark-mode-v','WP GDPR Cookie Consent':'wp-gdpr-cookie-consent-v','Contact Sync':'contact-sync-v'}
+          releases=[r for page in json.load(open(sys.argv[1])) for r in page if not r['draft'] and r['published_at']]
+          def display(b):return b.splitlines()[0].removeprefix('## ').split(' — ')[0]
+          def date(b):
+              name=display(b);matches=[r['published_at'] for r in releases if r['tag_name'].startswith(prefixes[name])]
+              if name=='Contact Sync' and not matches:matches=[r['published_at'] for r in releases if r['tag_name'].startswith('v')]
+              assert matches,name
+              return max(matches)
+          assert len(sections)==3
+          sections.sort(key=display);sections.sort(key=date,reverse=True)
+          p.write_text(intro+'\n\n---\n\n'.join(sections)+'\n\n---\n\n## About this catalog'+tail)
+          PYTHON
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md updates.json wp-dark-mode/README.md wp-dark-mode/updates.json wp-gdpr-cookie-consent/README.md wp-gdpr-cookie-consent/updates-wp-cookie-consent.json
+          git commit -m "Enable qualified WordPress updates and sort release catalog"
+          git push origin HEAD:main
+          for f in wp-dark-mode/updates.json wp-gdpr-cookie-consent/updates-wp-cookie-consent.json; do
+            ok=0
+            for i in $(seq 1 12); do
+              if curl -fsSL "https://raw.githubusercontent.com/$repo/main/$f" -o "$RUNNER_TEMP/live.json" && diff -q <(jq -S . "$f") <(jq -S . "$RUNNER_TEMP/live.json"); then ok=1; break; fi
+              sleep 5
+            done
+            [[ "$ok" == 1 ]]
+          done
+
+  wordpress-upgrade:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: wpdm-test
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+          tools: wp-cli
+          coverage: none
+      - name: Verify native WordPress upgrade from 1.3.17 to 1.3.18
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/wpdm-test"
+          cd "$RUNNER_TEMP/wpdm-test"
+          wp core download --version=6.8
+          wp config create --dbname=wordpress --dbuser=root --dbpass=wpdm-test --dbhost=127.0.0.1:3306 --skip-check
+          wp core install --url=http://localhost --title="WPDM upgrade fixture" --admin_user=fixture --admin_password=fixture-only-not-production --admin_email=fixture@example.invalid --skip-email
+          curl -fsSL "https://github.com/alessandrosester/releases/releases/download/wp-dark-mode-v1.3.17/wp-dark-mode-1.3.17.zip" -o "$RUNNER_TEMP/old.zip"
+          printf '%s  %s\n' 2aabef8259c3ea4b26764abac96d95bd7dca92841986d43b637f64fd3a7b9fe9 "$RUNNER_TEMP/old.zip" | sha256sum -c -
+          wp plugin install "$RUNNER_TEMP/old.zip" --activate
+          test "$(wp plugin get wp-dark-mode --field=version)" = 1.3.17
+          wp eval '$o=get_option("mi_dark_mode_options"); $o["custom_css"]="html[data-wp-dark-mode=dark] .fixture {color:red;}"; update_option("mi_dark_mode_options",$o);'
+          wp eval 'delete_site_transient("update_plugins"); wp_update_plugins(); $u=get_site_transient("update_plugins"); if (($u->response["wp-dark-mode/wp-dark-mode.php"]->new_version ?? "") !== "1.3.18") throw new RuntimeException("Update not detected");'
+          wp plugin update wp-dark-mode
+          test "$(wp plugin get wp-dark-mode --field=version)" = 1.3.18
+          wp plugin is-active wp-dark-mode
+          wp eval '$o=get_option("mi_dark_mode_options"); if ($o["custom_css"]!=="html[data-wp-dark-mode=dark] .fixture {color:red;}" || !class_exists("WPDM_Scanner")) throw new RuntimeException("Option or runtime regression");'
+          echo "Native WordPress update and existing manual CSS verified."
+          wp eval '$i=WPDM_Public_Updates::information(false,"plugin_information",(object)["slug"=>"wp-dark-mode"]); if (count($i->icons)!==2 || $i->version!=="1.3.18") throw new RuntimeException("Dark Mode icons");'
+          curl -fsSL "https://github.com/alessandrosester/releases/releases/download/wp-gdpr-cookie-consent-v1.0.27/wp-gdpr-cookie-consent-1.0.27.zip" -o "$RUNNER_TEMP/cookie.zip"
+          printf '%s  %s\n' a8e431c6762ff8cedbce92d663f93536c2638f2b3a0c90155c2b07686761a3d4 "$RUNNER_TEMP/cookie.zip" | sha256sum -c -
+          wp plugin install "$RUNNER_TEMP/cookie.zip" --activate
+          test "$(wp plugin get wp-cookie-consent --field=version)" = 1.0.27
+          wp eval '$i=gdprcc_plugin_information(false,"plugin_information",(object)["slug"=>"wp-cookie-consent"]); if (count($i->icons)!==2 || $i->version!=="1.0.27") throw new RuntimeException("Cookie icons");'
