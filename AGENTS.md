@@ -18,3 +18,6 @@
 
 ## Repository migration
 Use `alessandrosester/releases` only after successful rename and anonymous HTTPS verification. Never reuse the old repository name, remove legacy paths or change mandatory policy while installed clients rely on them. If old raw or asset URLs fail after rename, revert the rename before publishing a new version. See RELEASING.md.
+
+
+Public release titles and release descriptions must be in English. Use the canonical product display name followed by its version (for example, `Contact Sync 1.1.04`). Keep existing tag names, asset filenames, manifests, versions and license obligations unchanged when correcting display titles.

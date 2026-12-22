@@ -1,5 +1,9 @@
 # Changelog catalogo distribuzione
 
+## 2026-12-22 — English release naming
+
+- Specify English release display titles and descriptions; no software version, tag, asset or manifest change.
+
 ## 2026-12-22 — Catalog layout migration
 
 - Root project directory and English catalog/individual documentation; preserve the old manifest and license. No changes to existing APK assets, version or minimum-version policy. Repository renamed to releases. Both the legacy and new raw endpoints returned the 1.1.03 manifest after renaming; anonymous full APK size and SHA-256 both passed in GitHub Actions run 51103200704. Physical device verification and Contact Sync 1.1.04 publication remain pending.

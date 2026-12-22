@@ -16,3 +16,5 @@ Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo atti
 | MIG-01 | P0 | In progress (APK 1.1.04 pending) | Root Contact Sync catalog and compatibility manifest, rename and anonymous endpoint verification; update publisher and app with new/legacy URL support. No old path deletion. |
 
 - MIG-01: Rename and browser checks of both manifest endpoints completed; anonymous full APK size and SHA-256 verified for both URLs by successful GitHub Actions run 51103200704; real-device upgrade and 1.1.04 release pipeline remain pending.
+
+- TITLE-EN: Enforce English public release title and description conventions; correct existing titles only, without modifying release assets or tags.

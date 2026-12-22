@@ -14,3 +14,6 @@ Se una skill o uno strumento specifico di Codex non è disponibile in Copilot, p
 Per licenze e pubblicazione seguire la sezione Licenze di AGENTS.md e lo scope dei documenti collegati; non modificare licenze di terze parti né inferire autorizzazioni.
 
 - Follow the root-project layout and migration rules in AGENTS.md and RELEASING.md. Do not remove legacy Contact Sync manifest paths or change exact legacy asset URLs. Verify both channels before activating releases.
+
+
+Public release titles and release descriptions must be in English. Use the canonical product display name followed by its version (for example, `Contact Sync 1.1.04`). Keep existing tag names, asset filenames, manifests, versions and license obligations unchanged when correcting display titles.
