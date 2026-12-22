@@ -1,18 +1,18 @@
-# Attività catalogo distribuzione
+# Distribution catalog tasks
 
-| ID | Priorità | Stato | Attività / evidenza | Dipendenze |
+| ID | Priority | Status | Activity / evidence | Dependencies |
 |---|---|---|---|---|
-| DOC-SKILL | P2 | Completata | Registri documentali inizializzati; skill repository successivamente rimossa su richiesta. Nessun aggiornamento software. | — |
+| DOC-SKILL | P2 | Completed | Documentation records initialized; repository skill subsequently removed on request. No software update. | — |
 
-Nessuna nuova pubblicazione autorizzata da questo registro. Aggiungere solo attività esplicitamente approvate; applicare tutte le verifiche di AGENTS.md.
+This record does not authorize new publications. Add only explicitly approved activities; apply all AGENTS.md checks.
 
-## Adeguamento licenze
+## Licensing alignment
 
-| ID | Priorità | Stato | Attività / dipendenze |
+| ID | Priority | Status | Activity / dependencies |
 |---|---|---|---|
-| LIC-DOC | P1 | COMPLETATA (documenti) | Policy catalogo PolyForm Strict per materiale originale e scheda specifica Contact Sync; nessuna modifica a APK, tag, asset o manifest. |
-| LIC-POLICY | P1 | COMPLETATA (documenti) | Distinzione GPL/PolyForm nel catalogo, LICENSE.md, AGENTS.md e istruzioni Copilot; licenze dei prodotti, avvisi terze parti, link, artefatti, tag, manifest e versioni invariati. | — |
-| LIC-AUDIT | P1 | DA FARE | Verificare licenza e avvisi per ogni nuova release, includendo il testo nel pacchetto e negli allegati. Dipende dai pacchetti effettivi e dalla verifica delle licenze; nessuna approvazione implicita. |
+| LIC-DOC | P1 | COMPLETED (documentation) | PolyForm Strict catalog policy for original material and specific Contact Sync page; no APK, tag, asset or manifest changes. |
+| LIC-POLICY | P1 | COMPLETED (documentation) | GPL/PolyForm distinction in catalog, LICENSE.md, AGENTS.md and Copilot instructions; product licenses, third-party notices, links, artifacts, tags, manifests and versions unchanged. | — |
+| LIC-AUDIT | P1 | TODO | Verify license and notices for every new release, including the text in packages and attachments. Depends on actual packages and license verification; no implicit approval. |
 
 | MIG-01 | P0 | Complete (owner confirmed Pixel upgrade) | Root Contact Sync catalog and compatibility manifest, rename and anonymous endpoint verification; update publisher and app with new/legacy URL support. Legacy path retired after owner confirmation. |
 

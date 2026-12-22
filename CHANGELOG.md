@@ -1,4 +1,8 @@
-# Changelog catalogo distribuzione
+# Distribution catalog changelog
+
+## 2026-12-22 — English catalog records (documentation only)
+
+- Translate the catalog operational instructions, goals, tasks and changelog into English. Product licenses, release assets, manifests and versions unchanged.
 
 ## 2026-12-22 — English Copilot instructions (documentation only)
 
@@ -29,27 +33,27 @@
 
 - Root project directory and English catalog/individual documentation; preserve the old manifest and license. No changes to existing APK assets, version or minimum-version policy. Repository renamed to releases. Both the legacy and new raw endpoints returned the 1.1.03 manifest after renaming; anonymous full APK size and SHA-256 both passed in GitHub Actions run 51103200704. Physical device verification and Contact Sync 1.1.04 publication remain pending.
 
-## 2026-12-22 — Semplificazione testi licenza (documentazione)
+## 2026-12-22 — License text simplification (documentation)
 
-- Licenza corrente riportata in forma sintetica, senza date o versioni nella dichiarazione; testo integrale e diritti di terzi invariati. Nessun aggiornamento software o manifest.
+- Current license stated concisely, without dates or versions in the statement; full text and third-party rights unchanged. No software or manifest update.
 
-## 2026-12-22 — Adeguamento licenze (documentazione)
+## 2026-12-22 — Licensing alignment (documentation)
 
-- Policy catalogo PolyForm Strict per materiale originale e scheda specifica Contact Sync; nessuna modifica a APK, tag, asset o manifest. Nessun incremento versione, modifica runtime o nuova pubblicazione software richiesta.
+- PolyForm Strict catalog policy for original material and specific Contact Sync page; no changes to APK, tags, assets or manifests. No version increment, runtime change or new software publication required.
 
-## 2026-12-22 — Correzione descrizione Contact Sync nel README (documentazione)
+## 2026-12-22 — Contact Sync README description correction (documentation)
 
-- Aggiornata la voce catalogo di Contact Sync nel `README.md` da "pilota, distribuzione disabilitata" ad attiva su canale stable 1.1.03, in coerenza con il manifest `apps/contact-sync/updates.json` e la release pubblicata. Nessuna modifica applicativa, manifest, versione software, build o deploy.
+- Updated the Contact Sync entry in `README.md` from "pilot, distribution disabled" to an active stable 1.1.03 channel, consistent with the `apps/contact-sync/updates.json` manifest and published release. No application, manifest, software version, build or deployment changes.
 
-## 2026-12-18 — Rimozione skill dal repository (documentazione)
+## 2026-12-18 — Repository skill removal (documentation)
 
-- Rimossa la copia della skill Codex dal repository su richiesta dell'utente; mantenuti i quattro registri principali e le regole del progetto. Nessuna modifica applicativa, build o deploy.
+- Removed the copy of the Codex skill from the repository at the user's request; retained the four main records and project rules. No application, build or deployment changes.
 
 
 
-## 2026-12-18 — Skill Codex (documentazione, versione invariata)
+## 2026-12-18 — Codex skill (documentation, version unchanged)
 
-- Aggiunta `.agents/skills/completa-progetto/SKILL.md`, disponibile in checkout locali e Cloud; documentato il richiamo e il rispetto di scope, gate e verifiche. Nessuna modifica runtime, release o pubblicazione software.
+- Added `.agents/skills/completa-progetto/SKILL.md`, available in local and Cloud checkouts; documented invocation and adherence to scope, gates and checks. No runtime change, release or software publication.
 
 - WP GDPR Cookie Consent: preparatory project page and disabled WordPress update manifest at wp-gdpr-cookie-consent/updates.json. Independent WordPress schema and immutable ZIP tag wp-gdpr-cookie-consent-vX.Y.ZZ; stable technical folder gdpr-cookie-consent. Do not list as released in public catalog/index or enable updates until exact candidate ZIP, applicable GPL/source obligations, owner authorization and anonymous download/checksum/size verification are complete. No private source repository or site files copied here. English title WP GDPR Cookie Consent X.Y.ZZ.
 

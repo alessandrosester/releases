@@ -1,14 +1,14 @@
-# Obiettivi catalogo distribuzione
+# Distribution catalog goals
 
-| ID | Priorità | Obiettivo | Criteri |
+| ID | Priority | Objective | Criteria |
 |---|---|---|---|
-| G-01 | P0 | Distribuire esclusivamente release autorizzate e qualificate | Identità, firma, hash SHA-256, dimensioni e manifest verificati; approvazione effettiva. |
-| G-02 | P0 | Integrità e riservatezza | Nessun segreto, materiale privato o dato personale; nessuna modifica a release o policy fuori scope. |
+| G-01 | P0 | Distribute only authorized and qualified releases | Verified identity, signature, SHA-256 hash, size and manifests; actual approval. |
+| G-02 | P0 | Integrity and confidentiality | No secrets, private material or personal data; no out-of-scope release or policy changes. |
 
-Le regole operative sono in AGENTS.md. Questi obiettivi permanenti non autorizzano nuove pubblicazioni.
+Operational rules are in AGENTS.md. These permanent objectives do not authorize new publications.
 
-## LIC-G — Licenze e tutela del software
-Priorità P1. Rendere esplicita la distinzione GPL-2.0-or-later per plugin WordPress e PolyForm Strict License 1.0.0 per altri software ove compatibile; README e LICENSE.md coerenti con le licenze specifiche dei prodotti, preservando diritti di terzi. Criteri operativi in AGENTS.md; non costituisce autorizzazione a pubblicare.
+## LIC-G — Licensing and software protection
+Priority P1. Explicitly distinguish GPL-2.0-or-later for WordPress plugins and PolyForm Strict License 1.0.0 for other software where compatible; README and LICENSE.md consistent with product-specific licenses, preserving third-party rights. Operational criteria in AGENTS.md; this does not authorize publication.
 
 - G-03 (P0): Catalog projects at root, English public README and per-project documentation; use the canonical manifest, preserve historical APK download redirects, and retain compatibility paths only while installed clients need them. No unapproved products or source publication.
 
