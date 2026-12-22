@@ -6,10 +6,10 @@
   "channel": "stable",
   "enabled": true,
   "release": {
-    "version": "1.3.18",
-    "downloadUrl": "https://github.com/alessandrosester/releases/releases/download/wp-dark-mode-v1.3.18/wp-dark-mode-1.3.18.zip",
-    "sha256": "190e102d6780b31aac5cb4654c93afca9690a975c7b205778266b00371f707f7",
-    "sizeBytes": 41702,
+    "version": "1.3.19",
+    "downloadUrl": "https://github.com/alessandrosester/releases/releases/download/wp-dark-mode-v1.3.19/wp-dark-mode-1.3.19.zip",
+    "sha256": "48ae4c8a7f2c38a634e5baf2bdfd9d861e9330cfe95ef151f21df5d6f4cd6ca9",
+    "sizeBytes": 41951,
     "requiresPhp": "7.4",
     "requiresWp": "5.8"
   }
